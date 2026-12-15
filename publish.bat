@@ -3,7 +3,7 @@ setlocal enabledelayedexpansion
 title Publish EVERYDAY to GitHub
 cd /d "%~dp0"
 
-set "OWNER=RBWDev"
+set "OWNER=richardbogdanwerner-svg"
 set "REPO=everyday-alpha"
 set "REMOTE=https://github.com/%OWNER%/%REPO%.git"
 if not "%~1"=="" set "REMOTE=%~1"
