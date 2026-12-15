@@ -2,6 +2,10 @@
 
 **Everything. Simplified.** A unified digital workspace with everyday tools, a personal workspace, an AI assistant and subscription infrastructure.
 
+**Status: alpha (`v0.1.0-alpha.1`).** The tools work, but the app is not production-ready. Expect breaking changes and unfinished areas. Read [Honest status](#honest-status) before you use it.
+
+![Status: alpha](https://img.shields.io/badge/status-alpha-orange)
+
 ## What works today
 
 - **54 real tools** in 9 categories: PDF merge and image-to-PDF, text utilities, image tools, productivity, calculators, developer utilities, AI utilities, finance and personal tools. Each tool has real logic, validation, loading and error states.
