@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Publish EVERYDAY to GitHub from Linux or macOS.
 # Usage: ./publish.sh [remote-url]
-#   ./publish.sh                                  -> https://github.com/RBWDev/everyday-alpha.git
+#   ./publish.sh                                  -> https://github.com/richardbogdanwerner-svg/everyday-alpha.git
 #   ./publish.sh https://github.com/you/repo.git  -> your own repository
 set -euo pipefail
 cd "$(dirname "$0")"
 
-REMOTE="${1:-https://github.com/RBWDev/everyday-alpha.git}"
+REMOTE="${1:-https://github.com/richardbogdanwerner-svg/everyday-alpha.git}"
 
 echo "============================================"
 echo " Publish EVERYDAY to GitHub"
