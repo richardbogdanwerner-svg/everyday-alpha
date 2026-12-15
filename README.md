@@ -1,0 +1,147 @@
+# EVERYDAY
+
+**Everything. Simplified.** A unified digital workspace with everyday tools, a personal workspace, an AI assistant and subscription infrastructure.
+
+**Status: alpha (`v0.1.0-alpha.1`).** The tools work, but the app is not production-ready. Expect breaking changes and unfinished areas. Read [Honest status](#honest-status) before you use it.
+
+![Status: alpha](https://img.shields.io/badge/status-alpha-orange)
+
+![EVERYDAY home page](docs/screenshots/home.png)
+
+54 everyday tools, one calm place. Merge a PDF, clean a list, squash an image, format JSON, count words, build a QR code — then get back to your day. Most tools run in your browser, so your files never leave your device. No ads, no pop-ups, no sign-up wall in the way.
+
+## What works today
+
+- **54 real tools** in 9 categories: PDF merge and image-to-PDF, text utilities, image tools, productivity, calculators, developer utilities, AI utilities, finance and personal tools. Each tool has real logic, validation, loading and error states.
+- **Works on phone, tablet and desktop**: one responsive layout from 360 px to wide screens, with a slide-down menu on small screens.
+- **Local-first workspace**: favorites, recent tools, notes, tasks and saved results in the browser.
+- **Command palette** with ⌘K / Ctrl+K, fuzzy matching, search history and keyboard navigation.
+- **Accounts** with Supabase: email/password sign-up, login, email verification, password reset, protected dashboard routes.
+- **AI assistant and 4 AI tools** with server-side calls, streaming, rate limits, token accounting and credit deduction.
+- **Subscriptions** with Stripe checkout, customer portal, signed webhooks, idempotent event storage and server-side entitlements.
+- **Admin area**: overview, users, subscriptions, plans, tools and audit logs, all guarded on the server.
+- **Marketing pages, docs, legal templates**, sitemap, robots and per-tool SEO with JSON-LD.
+- **122 unit tests** for tool logic, entitlements, security helpers, prompts and search.
+
+Not built yet: workflow builder, cloud sync of the workspace, media (audio/video) tools, OCR and document text extraction. See [docs/limitations.md](docs/limitations.md).
+
+## A look inside
+
+| The tool directory | Word Counter, with live stats |
+| --- | --- |
+| ![Tool directory](docs/screenshots/tools.png) | ![Word Counter](docs/screenshots/word-counter.png) |
+
+## Requirements
+
+- Node.js 20 or newer (tested with Node 24)
+- Optional: a Supabase project, an OpenAI API key and a Stripe account
+
+## Quick start
+
+```bash
+npm install
+cp .env.example .env.local
+npm run dev
+```
+
+Open http://localhost:3000. Every browser tool works with no keys. Missing integrations show a setup notice.
+
+### Run it on Windows without a terminal
+
+1. Download the repository as a ZIP: **Code → Download ZIP**, then extract it.
+2. Install Node.js 20 or newer from https://nodejs.org.
+3. Double-click `start.bat`.
+
+The file installs the packages, builds the app, opens your browser at `http://localhost:3000` and keeps the server running. Close the window to stop it. The first run takes a few minutes; later runs are faster.
+
+On Linux or macOS, run `./start.sh` instead.
+
+This is a local web app, not an `.exe` installer. It opens in your browser and needs no admin rights. There is no Android or iOS package: open the hosted site on your phone and use **Add to Home screen** for an app-like icon.
+
+## Publish to GitHub
+
+### One click (Windows)
+
+1. Install Git from https://git-scm.com/download/win.
+2. Create the empty repository `everyday-alpha` at https://github.com/new. Set owner `RBWDev`, visibility Public, and add no README.
+3. Double-click `publish.bat` in the project folder. Sign in to GitHub when the browser asks.
+
+The script makes the local repository, adds the remote, pushes `main` and the `v0.1.0-alpha.1` tag, and explains any error in plain words. To publish to a different repository, drag the folder onto a terminal and run `publish.bat https://github.com/you/your-repo.git`. On Linux or macOS, run `./publish.sh` the same way.
+
+### By hand
+
+The repository is ready to push as it is. It has a `.gitignore` that keeps secrets out, a CI workflow in `.github/workflows/ci.yml`, and the MIT license in `LICENSE`.
+
+```bash
+# 1. Create an empty repository on github.com (no README, no .gitignore).
+git remote add origin https://github.com/<your-account>/<your-repo>.git
+
+# 2. Push the code.
+git branch -M main
+git push -u origin main
+```
+
+GitHub Actions runs typecheck, lint, tests and the production build on every push to `main` and on every pull request. The build needs no secrets.
+
+Suggested text for the repository's **About** field (350 character limit):
+
+```
+54 everyday tools in one calm, fast workspace: merge PDFs, clean text, squash images, format JSON, count words and more. Files stay in your browser. Next.js 16, React 19, TypeScript. Alpha build.
+```
+
+Suggested topics:
+
+```
+nextjs react typescript tailwindcss productivity tools pdf supabase open-source alpha
+```
+
+Suggested social preview image: `docs/screenshots/social-preview.png` (1280×640). Upload it in **Settings → General → Social preview**.
+
+To deploy the site from the same repository, see [docs/deployment.md](docs/deployment.md).
+
+## Scripts
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Production build |
+| `npm start` | Start the production server |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | TypeScript, no emit |
+| `npm test` | Unit tests (Vitest) |
+| `npm run seed` | Regenerate `supabase/seed.sql` from the catalog |
+
+## Enable server features
+
+1. **Supabase**: create a project, run `supabase/migrations/0001_init.sql` and then `supabase/seed.sql` in the SQL editor. Set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY`.
+2. **Admin**: set `ADMIN_EMAILS` to your email. The env list grants admin access; you can also set `profiles.role = 'admin'`.
+3. **AI**: set `OPENAI_API_KEY` (and optionally `OPENAI_MODEL`, `OPENAI_BASE_URL`).
+4. **Stripe**: set `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` and the four `STRIPE_PRICE_*` price IDs. Point the webhook to `/api/stripe/webhook`.
+
+Full instructions: [docs/deployment.md](docs/deployment.md). Security notes: [docs/security.md](docs/security.md). Architecture: [docs/architecture.md](docs/architecture.md). Checklist: [docs/production-checklist.md](docs/production-checklist.md).
+
+## Project structure
+
+```
+src/
+  app/            routes: (marketing), (auth), dashboard, admin, api
+  components/     ui primitives, layout, tools, dashboard, admin
+  features/       authentication, workspace, search
+  lib/            supabase, auth, security, subscriptions, payments
+  modules/        pure tool logic + catalog (single source of truth)
+supabase/
+  migrations/     schema, RLS, triggers, credit function
+  seed.sql        plans and the tool registry (generated)
+tests/unit/       Vitest tests
+docs/             architecture, deployment, security, checklist, limits
+```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
+
+## Honest status
+
+TypeScript, ESLint, unit tests and the production build pass in this repository. The Supabase, OpenAI and Stripe paths are implemented but were **not run against live services**, because no credentials were available. Treat them as untested until you run them in a staging project.
+
+No regulatory certification (for example SOC 2 or GDPR certification) is claimed. The privacy and terms pages are plain-language templates, not legal advice.
