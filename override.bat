@@ -65,7 +65,9 @@ if errorlevel 1 (
 echo.
 echo Step 3 of 3: send it to GitHub.
 echo Sign in to GitHub if a browser window opens.
-git push
+for /f "delims=" %%b in ('git rev-parse --abbrev-ref HEAD') do set "BRANCH=%%b"
+echo Branch: !BRANCH!
+git push origin HEAD:!BRANCH!
 if errorlevel 1 (
   echo.
   echo The normal push was refused. This happens when the local history and the
@@ -81,7 +83,7 @@ if errorlevel 1 (
 if defined FORCE (
   echo.
   echo Sending with --force.
-  git push --force
+  git push --force origin HEAD:!BRANCH!
 )
 
 popd

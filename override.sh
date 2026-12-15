@@ -57,10 +57,12 @@ git -c user.name="everyday" -c user.email="everyday@users.noreply.github.com" \
 echo
 echo "Step 3 of 3: send it to GitHub."
 echo "Sign in to GitHub if it asks."
-if ! git push; then
+BRANCH=$(git rev-parse --abbrev-ref HEAD)
+echo "Branch: $BRANCH"
+if ! git push origin "HEAD:$BRANCH"; then
   if [ -n "$FORCE" ]; then
     echo "Normal push refused. Sending with --force as asked."
-    git push --force
+    git push --force origin "HEAD:$BRANCH"
   else
     echo
     echo "The normal push was refused. This happens when the histories do not match."
