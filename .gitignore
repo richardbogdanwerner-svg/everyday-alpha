@@ -14,3 +14,7 @@ next-env.d.ts
 # local check artifacts
 screenshots
 cache
+
+# local download bundles
+everyday-alpha.zip
+*.bundle
