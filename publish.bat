@@ -22,11 +22,11 @@ if errorlevel 1 (
 
 echo Step 1 of 3: make sure the repository exists.
 echo If GitHub shows "Repository not found" later, open this page and create it:
-echo   https://github.com/new?name=%REPO%^&owner=%OWNER%^&visibility=public
+echo   https://github.com/new
 echo   Name: %REPO%   Owner: %OWNER%   Visibility: Public
 echo   Do not add a README or a .gitignore.
 echo.
-start "" "https://github.com/new?name=%REPO%&owner=%OWNER%&visibility=public"
+start "" "https://github.com/new"
 echo Create the repository in the page that opened, then come back here.
 pause
 
@@ -44,13 +44,9 @@ if not exist ".git" (
     exit /b 1
   )
 )
-if not "%~1"=="" (
-  git remote add origin "%REMOTE%" 2>nul || git remote set-url origin "%REMOTE%"
-) else (
-  git remote add origin "%REMOTE%" 2>nul || git remote set-url origin "%REMOTE%"
-)
+git remote add origin "%REMOTE%" 2>nul || git remote set-url origin "%REMOTE%"
 git branch -M main
-git tag -l v0.1.0-alpha.1 >nul 2>nul
+git rev-parse -q --verify "refs/tags/v0.1.0-alpha.1" >nul 2>nul
 if errorlevel 1 git tag -a v0.1.0-alpha.1 -m "Alpha release v0.1.0-alpha.1"
 
 echo.

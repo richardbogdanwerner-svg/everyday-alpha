@@ -60,6 +60,16 @@ This is a local web app, not an `.exe` installer. It opens in your browser and n
 
 ## Publish to GitHub
 
+### One click (Windows)
+
+1. Install Git from https://git-scm.com/download/win.
+2. Create the empty repository `everyday-alpha` at https://github.com/new. Set owner `RBWDev`, visibility Public, and add no README.
+3. Double-click `publish.bat` in the project folder. Sign in to GitHub when the browser asks.
+
+The script makes the local repository, adds the remote, pushes `main` and the `v0.1.0-alpha.1` tag, and explains any error in plain words. To publish to a different repository, drag the folder onto a terminal and run `publish.bat https://github.com/you/your-repo.git`. On Linux or macOS, run `./publish.sh` the same way.
+
+### By hand
+
 The repository is ready to push as it is. It has a `.gitignore` that keeps secrets out, a CI workflow in `.github/workflows/ci.yml`, and the MIT license in `LICENSE`.
 
 ```bash

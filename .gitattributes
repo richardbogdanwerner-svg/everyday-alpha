@@ -9,3 +9,7 @@
 *.pdf binary
 
 package-lock.json linguist-generated=true
+
+# Windows scripts need CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
