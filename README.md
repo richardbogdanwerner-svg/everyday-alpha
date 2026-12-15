@@ -6,6 +6,10 @@
 
 ![Status: alpha](https://img.shields.io/badge/status-alpha-orange)
 
+![EVERYDAY home page](docs/screenshots/home.png)
+
+54 everyday tools, one calm place. Merge a PDF, clean a list, squash an image, format JSON, count words, build a QR code — then get back to your day. Most tools run in your browser, so your files never leave your device. No ads, no pop-ups, no sign-up wall in the way.
+
 ## What works today
 
 - **54 real tools** in 9 categories: PDF merge and image-to-PDF, text utilities, image tools, productivity, calculators, developer utilities, AI utilities, finance and personal tools. Each tool has real logic, validation, loading and error states.
@@ -19,6 +23,12 @@
 - **122 unit tests** for tool logic, entitlements, security helpers, prompts and search.
 
 Not built yet: workflow builder, cloud sync of the workspace, media (audio/video) tools, OCR and document text extraction. See [docs/limitations.md](docs/limitations.md).
+
+## A look inside
+
+| The tool directory | Word Counter, with live stats |
+| --- | --- |
+| ![Tool directory](docs/screenshots/tools.png) | ![Word Counter](docs/screenshots/word-counter.png) |
 
 ## Requirements
 
@@ -49,6 +59,20 @@ git push -u origin main
 ```
 
 GitHub Actions runs typecheck, lint, tests and the production build on every push to `main` and on every pull request. The build needs no secrets.
+
+Suggested text for the repository's **About** field (350 character limit):
+
+```
+54 everyday tools in one calm, fast workspace: merge PDFs, clean text, squash images, format JSON, count words and more. Files stay in your browser. Next.js 16, React 19, TypeScript. Alpha build.
+```
+
+Suggested topics:
+
+```
+nextjs react typescript tailwindcss productivity tools pdf supabase open-source alpha
+```
+
+Suggested social preview image: `docs/screenshots/social-preview.png` (1280×640). Upload it in **Settings → General → Social preview**.
 
 To deploy the site from the same repository, see [docs/deployment.md](docs/deployment.md).
 
