@@ -18,3 +18,4 @@ cache
 # local download bundles
 everyday-alpha.zip
 *.bundle
+app-update.zip
