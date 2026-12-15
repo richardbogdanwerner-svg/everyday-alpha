@@ -40,6 +40,13 @@ Not built yet: workflow builder, cloud sync of the workspace, media (audio/video
 
 EVERYDAY is a web app that installs like an app. You need one page open in a browser, then one click.
 
+You need one of these addresses first:
+
+- `http://localhost:3000` when you run the app on your own computer (see [Quick start](#quick-start)).
+- Your public link, for example `https://everyday-alpha.vercel.app`, after you deploy (see [Publish to GitHub](#publish-to-github)).
+
+The install option needs `localhost` or an `https://` address. A plain phone address like `http://192.168.1.20:3000` opens the app, but the browser does not offer the install step.
+
 1. Open the app in Chrome or Edge on a computer, or in Chrome or Safari on a phone.
 2. Windows or macOS: click the **Install** icon in the address bar, then **Install**. Phone: open the browser menu and choose **Add to Home screen**.
 3. EVERYDAY opens in its own window, with an icon in the Start menu, the Dock or the home screen. It also opens when the network is down.
@@ -55,10 +62,17 @@ To get a public address for this, deploy the repository once:
 ```bash
 npm install
 cp .env.example .env.local
-npm run dev
+npm run build
+npm start
 ```
 
 Open http://localhost:3000. Every browser tool works with no keys. Missing integrations show a setup notice.
+
+While you change code, run `npm run dev` instead of `npm run build` and `npm start`. If you open the dev server through another hostname, such as a preview link, also set the hostname in `ALLOWED_DEV_ORIGINS`. Without it Next.js blocks the page scripts and the buttons do not respond:
+
+```bash
+ALLOWED_DEV_ORIGINS=my-preview.example.com npm run dev
+```
 
 ### Run it on Windows without a terminal
 
@@ -72,9 +86,11 @@ On Linux or macOS, run `./start.sh` instead.
 
 ### Use it on a phone or tablet (same Wi-Fi)
 
-1. Start the app on your computer with `start.bat` or `start.sh`. The window prints a second address, for example `http://192.168.1.20:3000`.
-2. Find your computer's local IP yourself if needed: run `ipconfig` on Windows or `hostname -I` on Linux and macOS.
-3. Open that address in the phone browser. In the browser menu choose **Add to Home screen** for an icon.
+1. Start the app on your computer with `start.bat` or `start.sh`, and keep that window open.
+2. Get your computer's local IP:
+   - Windows: run `ipconfig` and read **IPv4 Address**.
+   - Linux or macOS: `start.sh` prints the address for you, for example `http://192.168.1.20:3000`. You can also run `hostname -I`.
+3. Open `http://<that-ip>:3000` in the phone browser. In the browser menu choose **Add to Home screen** for an icon.
 
 Your computer must stay on. If Windows asks about the firewall, allow access on private networks.
 
