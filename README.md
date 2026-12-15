@@ -36,6 +36,20 @@ Not built yet: workflow builder, cloud sync of the workspace, media (audio/video
 - Node.js 20 or newer (tested with Node 24)
 - Optional: a Supabase project, an OpenAI API key and a Stripe account
 
+## Install it as an app (no Node.js, no files)
+
+EVERYDAY is a web app that installs like an app. You need one page open in a browser, then one click.
+
+1. Open the app in Chrome or Edge on a computer, or in Chrome or Safari on a phone.
+2. Windows or macOS: click the **Install** icon in the address bar, then **Install**. Phone: open the browser menu and choose **Add to Home screen**.
+3. EVERYDAY opens in its own window, with an icon in the Start menu, the Dock or the home screen. It also opens when the network is down.
+
+To get a public address for this, deploy the repository once:
+
+1. Open https://vercel.com/new and sign in with GitHub.
+2. Choose `everyday-alpha` and click **Deploy**. No settings to change. The free plan is enough.
+3. Vercel gives you a link like `everyday-alpha.vercel.app`. Open it on any device and install it as above.
+
 ## Quick start
 
 ```bash
