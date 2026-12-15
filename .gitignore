@@ -12,7 +12,7 @@ next-env.d.ts
 .DS_Store
 
 # local check artifacts
-screenshots
+/screenshots
 cache
 
 # local download bundles
