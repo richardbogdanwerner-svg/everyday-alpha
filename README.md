@@ -46,6 +46,18 @@ npm run dev
 
 Open http://localhost:3000. Every browser tool works with no keys. Missing integrations show a setup notice.
 
+### Run it on Windows without a terminal
+
+1. Download the repository as a ZIP: **Code → Download ZIP**, then extract it.
+2. Install Node.js 20 or newer from https://nodejs.org.
+3. Double-click `start.bat`.
+
+The file installs the packages, builds the app, opens your browser at `http://localhost:3000` and keeps the server running. Close the window to stop it. The first run takes a few minutes; later runs are faster.
+
+On Linux or macOS, run `./start.sh` instead.
+
+This is a local web app, not an `.exe` installer. It opens in your browser and needs no admin rights. There is no Android or iOS package: open the hosted site on your phone and use **Add to Home screen** for an app-like icon.
+
 ## Publish to GitHub
 
 The repository is ready to push as it is. It has a `.gitignore` that keeps secrets out, a CI workflow in `.github/workflows/ci.yml`, and the MIT license in `LICENSE`.
