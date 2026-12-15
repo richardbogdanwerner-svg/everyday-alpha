@@ -28,7 +28,7 @@ function Code({ children }: { children: string }) {
 export default function DocsPage() {
   return (
     <div className="site-container grid gap-8 py-10 sm:py-14 lg:grid-cols-[220px_1fr]">
-      <nav aria-label="Documentation sections" className="lg:sticky lg:top-20 lg:self-start">
+      <nav aria-label="Documentation sections" className="min-w-0 lg:sticky lg:top-20 lg:self-start">
         <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">On this page</p>
         <ul className="mt-3 space-y-1">
           {SECTIONS.map((section) => (
@@ -41,7 +41,7 @@ export default function DocsPage() {
         </ul>
       </nav>
 
-      <article className="max-w-3xl">
+      <article className="min-w-0 max-w-3xl">
         <p className="text-xs font-semibold uppercase tracking-widest text-primary">Documentation</p>
         <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Run EVERYDAY yourself.</h1>
         <p className="mt-3 text-base leading-relaxed text-muted-foreground">

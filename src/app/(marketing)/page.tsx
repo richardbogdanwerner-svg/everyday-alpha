@@ -187,7 +187,7 @@ export default function LandingPage() {
               <Link
                 key={category.id}
                 href={`/tools?category=${category.id}`}
-                className="group rounded-xl border border-border bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
+                className="group min-w-0 rounded-xl border border-border bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
               >
                 <div className="flex items-center justify-between gap-3">
                   <span className="flex size-10 items-center justify-center rounded-lg bg-accent text-accent-foreground">

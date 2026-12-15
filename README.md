@@ -13,6 +13,7 @@
 ## What works today
 
 - **54 real tools** in 9 categories: PDF merge and image-to-PDF, text utilities, image tools, productivity, calculators, developer utilities, AI utilities, finance and personal tools. Each tool has real logic, validation, loading and error states.
+- **Works on phone, tablet and desktop**: one responsive layout from 360 px to wide screens, with a slide-down menu on small screens.
 - **Local-first workspace**: favorites, recent tools, notes, tasks and saved results in the browser.
 - **Command palette** with ⌘K / Ctrl+K, fuzzy matching, search history and keyboard navigation.
 - **Accounts** with Supabase: email/password sign-up, login, email verification, password reset, protected dashboard routes.
