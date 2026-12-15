@@ -22,6 +22,10 @@ if [ ! -d .next ]; then
   npm run build
 fi
 
+LAN_IP=$(hostname -I 2>/dev/null | awk '{print $1}' || true)
 echo "EVERYDAY is starting at http://localhost:3000"
+if [ -n "${LAN_IP:-}" ]; then
+  echo "Phone or tablet on the same Wi-Fi: http://$LAN_IP:3000"
+fi
 echo "Press Ctrl+C to stop it."
-npm start
+npm start -- -H 0.0.0.0 -p 3000

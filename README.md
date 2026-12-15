@@ -36,6 +36,20 @@ Not built yet: workflow builder, cloud sync of the workspace, media (audio/video
 - Node.js 20 or newer (tested with Node 24)
 - Optional: a Supabase project, an OpenAI API key and a Stripe account
 
+## Install it as an app (no Node.js, no files)
+
+EVERYDAY is a web app that installs like an app. You need one page open in a browser, then one click.
+
+1. Open the app in Chrome or Edge on a computer, or in Chrome or Safari on a phone.
+2. Windows or macOS: click the **Install** icon in the address bar, then **Install**. Phone: open the browser menu and choose **Add to Home screen**.
+3. EVERYDAY opens in its own window, with an icon in the Start menu, the Dock or the home screen. It also opens when the network is down.
+
+To get a public address for this, deploy the repository once:
+
+1. Open https://vercel.com/new and sign in with GitHub.
+2. Choose `everyday-alpha` and click **Deploy**. No settings to change. The free plan is enough.
+3. Vercel gives you a link like `everyday-alpha.vercel.app`. Open it on any device and install it as above.
+
 ## Quick start
 
 ```bash
@@ -56,7 +70,15 @@ The file installs the packages, builds the app, opens your browser at `http://lo
 
 On Linux or macOS, run `./start.sh` instead.
 
-This is a local web app, not an `.exe` installer. It opens in your browser and needs no admin rights. There is no Android or iOS package: open the hosted site on your phone and use **Add to Home screen** for an app-like icon.
+### Use it on a phone or tablet (same Wi-Fi)
+
+1. Start the app on your computer with `start.bat` or `start.sh`. The window prints a second address, for example `http://192.168.1.20:3000`.
+2. Find your computer's local IP yourself if needed: run `ipconfig` on Windows or `hostname -I` on Linux and macOS.
+3. Open that address in the phone browser. In the browser menu choose **Add to Home screen** for an icon.
+
+Your computer must stay on. If Windows asks about the firewall, allow access on private networks.
+
+This is a local web app, not an `.exe` installer. It opens in your browser and needs no admin rights. There is no Android or iOS package: the phone uses the address above, or the hosted site when you deploy it.
 
 ## Publish to GitHub
 
@@ -67,6 +89,12 @@ This is a local web app, not an `.exe` installer. It opens in your browser and n
 3. Double-click `publish.bat` in the project folder. Sign in to GitHub when the browser asks.
 
 The script makes the local repository, adds the remote, pushes `main` and the `v0.1.0-alpha.1` tag, and explains any error in plain words. To publish to a different repository, drag the folder onto a terminal and run `publish.bat https://github.com/you/your-repo.git`. On Linux or macOS, run `./publish.sh` the same way.
+
+### Replace the files in a repo that already exists
+
+Double-click `override.bat` (Windows) or run `./override.sh` (Linux, macOS). It copies the repo to a temporary folder, replaces every file with the local ones, commits and pushes. Add `--force` when GitHub refuses the normal push because the histories differ; that replaces the branch content. Example: `override.bat --force`.
+
+In the browser instead: open the repo, click **Add file → Upload files**, then drag the replacement files in. A file with the same name and path replaces the old one when you commit.
 
 ### By hand
 
