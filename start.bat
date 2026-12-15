@@ -37,9 +37,11 @@ if not exist ".next" (
 
 echo.
 echo EVERYDAY is starting at http://localhost:3000
+echo Phone or tablet on the same Wi-Fi: http://YOUR-PC-IP:3000
+echo   Find YOUR-PC-IP with the command: ipconfig
 echo Keep this window open while you use the app.
 echo Close this window to stop the app.
 echo.
 start "" http://localhost:3000
-call npm start
+call npm start -- -H 0.0.0.0 -p 3000
 pause

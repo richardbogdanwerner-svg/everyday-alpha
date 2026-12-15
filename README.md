@@ -56,7 +56,15 @@ The file installs the packages, builds the app, opens your browser at `http://lo
 
 On Linux or macOS, run `./start.sh` instead.
 
-This is a local web app, not an `.exe` installer. It opens in your browser and needs no admin rights. There is no Android or iOS package: open the hosted site on your phone and use **Add to Home screen** for an app-like icon.
+### Use it on a phone or tablet (same Wi-Fi)
+
+1. Start the app on your computer with `start.bat` or `start.sh`. The window prints a second address, for example `http://192.168.1.20:3000`.
+2. Find your computer's local IP yourself if needed: run `ipconfig` on Windows or `hostname -I` on Linux and macOS.
+3. Open that address in the phone browser. In the browser menu choose **Add to Home screen** for an icon.
+
+Your computer must stay on. If Windows asks about the firewall, allow access on private networks.
+
+This is a local web app, not an `.exe` installer. It opens in your browser and needs no admin rights. There is no Android or iOS package: the phone uses the address above, or the hosted site when you deploy it.
 
 ## Publish to GitHub
 
