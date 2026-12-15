@@ -90,6 +90,12 @@ This is a local web app, not an `.exe` installer. It opens in your browser and n
 
 The script makes the local repository, adds the remote, pushes `main` and the `v0.1.0-alpha.1` tag, and explains any error in plain words. To publish to a different repository, drag the folder onto a terminal and run `publish.bat https://github.com/you/your-repo.git`. On Linux or macOS, run `./publish.sh` the same way.
 
+### Replace the files in a repo that already exists
+
+Double-click `override.bat` (Windows) or run `./override.sh` (Linux, macOS). It copies the repo to a temporary folder, replaces every file with the local ones, commits and pushes. Add `--force` when GitHub refuses the normal push because the histories differ; that replaces the branch content. Example: `override.bat --force`.
+
+In the browser instead: open the repo, click **Add file → Upload files**, then drag the replacement files in. A file with the same name and path replaces the old one when you commit.
+
 ### By hand
 
 The repository is ready to push as it is. It has a `.gitignore` that keeps secrets out, a CI workflow in `.github/workflows/ci.yml`, and the MIT license in `LICENSE`.
