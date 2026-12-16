@@ -3,46 +3,64 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #fafafa;
-  --foreground: #18181b;
+  --background: #fbfaff;
+  --foreground: #15121f;
   --card: #ffffff;
-  --card-foreground: #18181b;
-  --muted: #f4f4f5;
-  --muted-foreground: #6b7280;
-  --secondary: #f4f4f5;
-  --secondary-foreground: #27272a;
-  --border: #e4e4e7;
-  --input: #e4e4e7;
-  --primary: #7c3aed;
+  --card-foreground: #15121f;
+  --muted: #f3f0fc;
+  --muted-foreground: #655f80;
+  --secondary: #f1edfd;
+  --secondary-foreground: #2a2344;
+  --border: #e5dff5;
+  --input: #dcd5f0;
+  --primary: #6d28d9;
   --primary-foreground: #ffffff;
-  --accent: #f5f3ff;
+  --accent: #f1eafe;
   --accent-foreground: #5b21b6;
   --destructive: #dc2626;
   --success: #059669;
   --warning: #d97706;
   --ring: #8b5cf6;
-  --radius: 0.75rem;
+  --radius: 0.875rem;
+
+  --glow-a: #a78bfa;
+  --glow-b: #f0abfc;
+  --glow-c: #67e8f9;
+  --aurora-opacity: 0.5;
+  --grid-line: color-mix(in oklab, var(--primary) 12%, transparent);
+  --shine: rgba(255, 255, 255, 0.55);
+  --glass: rgba(255, 255, 255, 0.62);
+  --glass-border: rgba(124, 58, 237, 0.14);
 }
 
 .dark {
-  --background: #09090b;
-  --foreground: #fafafa;
-  --card: #111114;
-  --card-foreground: #fafafa;
-  --muted: #1c1c21;
-  --muted-foreground: #a1a1aa;
-  --secondary: #1c1c21;
-  --secondary-foreground: #e4e4e7;
-  --border: #27272a;
-  --input: #2e2e33;
+  --background: #06050e;
+  --foreground: #f6f4ff;
+  --card: #100d20;
+  --card-foreground: #f6f4ff;
+  --muted: #171329;
+  --muted-foreground: #a7a1c6;
+  --secondary: #1a1530;
+  --secondary-foreground: #e8e4ff;
+  --border: #262040;
+  --input: #2f2850;
   --primary: #8b5cf6;
   --primary-foreground: #ffffff;
-  --accent: #1e1b2e;
+  --accent: #1a1336;
   --accent-foreground: #c4b5fd;
   --destructive: #ef4444;
   --success: #10b981;
   --warning: #f59e0b;
-  --ring: #8b5cf6;
+  --ring: #a78bfa;
+
+  --glow-a: #7c3aed;
+  --glow-b: #db2777;
+  --glow-c: #06b6d4;
+  --aurora-opacity: 0.4;
+  --grid-line: color-mix(in oklab, var(--primary) 18%, transparent);
+  --shine: rgba(255, 255, 255, 0.14);
+  --glass: rgba(16, 13, 32, 0.62);
+  --glass-border: rgba(167, 139, 250, 0.18);
 }
 
 @theme inline {
@@ -89,10 +107,11 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
   }
 
   ::selection {
-    background-color: color-mix(in oklab, var(--primary) 28%, transparent);
+    background-color: color-mix(in oklab, var(--primary) 32%, transparent);
   }
 
   :focus-visible {
@@ -108,6 +127,29 @@
   pre,
   kbd {
     font-family: var(--font-mono);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--primary) 40%, transparent) transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--primary) 35%, transparent);
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in oklab, var(--primary) 55%, transparent);
+    border: 2px solid transparent;
+    background-clip: content-box;
   }
 }
 
@@ -131,22 +173,183 @@
     }
   }
 
-  .hero-grid {
-    background-image:
-      radial-gradient(ellipse 60% 50% at 50% -10%, color-mix(in oklab, var(--primary) 22%, transparent), transparent),
-      linear-gradient(to right, color-mix(in oklab, var(--border) 55%, transparent) 1px, transparent 1px),
-      linear-gradient(to bottom, color-mix(in oklab, var(--border) 55%, transparent) 1px, transparent 1px);
-    background-size: 100% 100%, 56px 56px, 56px 56px;
-    mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+  /* ── Ambient aurora background ─────────────────────────── */
+  .ambient-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -10;
+    overflow: hidden;
+    pointer-events: none;
   }
 
+  .aurora-blob {
+    position: absolute;
+    display: block;
+    border-radius: 999px;
+    filter: blur(90px);
+    opacity: var(--aurora-opacity);
+    will-change: transform;
+    animation: aurora-drift 22s ease-in-out infinite alternate;
+  }
+
+  .aurora-blob-1 {
+    top: -18rem;
+    left: -10rem;
+    width: 46rem;
+    height: 46rem;
+    background: radial-gradient(circle at 40% 40%, var(--glow-a), transparent 65%);
+  }
+
+  .aurora-blob-2 {
+    top: 8rem;
+    right: -16rem;
+    width: 40rem;
+    height: 40rem;
+    background: radial-gradient(circle at 50% 50%, var(--glow-b), transparent 65%);
+    animation-duration: 26s;
+    animation-delay: -6s;
+  }
+
+  .aurora-blob-3 {
+    bottom: -22rem;
+    left: 28%;
+    width: 44rem;
+    height: 44rem;
+    background: radial-gradient(circle at 50% 50%, var(--glow-c), transparent 65%);
+    animation-duration: 30s;
+    animation-delay: -12s;
+  }
+
+  .hero-grid {
+    background-image:
+      radial-gradient(ellipse 60% 50% at 50% -10%, color-mix(in oklab, var(--primary) 30%, transparent), transparent),
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 100% 100%, 48px 48px, 48px 48px;
+    mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+  }
+
+  /* ── Text effects ───────────────────────────────────────── */
   .text-gradient {
-    background: linear-gradient(100deg, var(--foreground) 20%, var(--primary) 100%);
+    background: linear-gradient(100deg, var(--primary) 0%, #d946ef 35%, #06b6d4 70%, var(--primary) 100%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradient-pan 9s ease-in-out infinite alternate;
+  }
+
+  .text-gradient-warm {
+    background: linear-gradient(100deg, #f59e0b, #ec4899 50%, #8b5cf6);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
+  /* ── Surfaces ───────────────────────────────────────────── */
+  .glass-card {
+    background-color: var(--glass);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+  }
+
+  .card-lift {
+    transition:
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 220ms ease,
+      border-color 220ms ease;
+  }
+
+  .card-lift:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in oklab, var(--primary) 50%, transparent);
+    box-shadow:
+      0 18px 40px -18px color-mix(in oklab, var(--primary) 55%, transparent),
+      0 0 0 1px color-mix(in oklab, var(--primary) 18%, transparent);
+  }
+
+  .shine-card {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .shine-card::after {
+    content: "";
+    position: absolute;
+    inset: -40%;
+    z-index: 0;
+    background: linear-gradient(115deg, transparent 35%, var(--shine) 50%, transparent 65%);
+    transform: translateX(-120%);
+    transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  .shine-card:hover::after {
+    transform: translateX(120%);
+  }
+
+  .shine-card > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .icon-tile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, color-mix(in oklab, var(--primary) 16%, var(--card)), color-mix(in oklab, #ec4899 12%, var(--card)));
+    color: var(--primary);
+    transition:
+      background 220ms ease,
+      color 220ms ease,
+      box-shadow 220ms ease,
+      transform 220ms ease;
+  }
+
+  .group:hover .icon-tile {
+    background: linear-gradient(135deg, #7c3aed, #d946ef 55%, #06b6d4);
+    color: #ffffff;
+    box-shadow: 0 10px 26px -10px color-mix(in oklab, #d946ef 70%, transparent);
+    transform: scale(1.04);
+  }
+
+  .premium-ring {
+    border: 1px solid transparent;
+    background:
+      linear-gradient(var(--card), var(--card)) padding-box,
+      linear-gradient(135deg, #f59e0b, #ec4899 45%, #8b5cf6) border-box;
+  }
+
+  .premium-panel {
+    background:
+      radial-gradient(ellipse 70% 60% at 15% 0%, color-mix(in oklab, #7c3aed 35%, transparent), transparent),
+      radial-gradient(ellipse 50% 60% at 90% 20%, color-mix(in oklab, #db2777 26%, transparent), transparent),
+      radial-gradient(ellipse 50% 60% at 60% 110%, color-mix(in oklab, #06b6d4 22%, transparent), transparent),
+      #0b0818;
+    color: #f6f4ff;
+    border: 1px solid rgba(167, 139, 250, 0.22);
+  }
+
+  /* ── Marquee ────────────────────────────────────────────── */
+  .marquee {
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 46s linear infinite;
+  }
+
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  /* ── Docs ───────────────────────────────────────────────── */
   .prose-doc h2 {
     margin-top: 2rem;
     margin-bottom: 0.75rem;
@@ -211,6 +414,67 @@
   }
 }
 
+@keyframes gradient-pan {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes aurora-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4rem, 2.5rem, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(-3rem, 4rem, 0) scale(0.96);
+  }
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -219,5 +483,9 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .marquee-track {
+    animation: none !important;
   }
 }

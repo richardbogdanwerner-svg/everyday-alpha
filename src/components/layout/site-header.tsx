@@ -31,7 +31,11 @@ export function HeaderClient({ user }: { user: HeaderUser | null }) {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/80 bg-background/80 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/60 backdrop-blur-2xl">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-primary/70 to-transparent"
+      />
       <div className="site-container flex h-16 items-center gap-3">
         <Logo />
         <nav aria-label="Main" className="ml-4 hidden items-center gap-1 md:flex">
@@ -43,8 +47,10 @@ export function HeaderClient({ user }: { user: HeaderUser | null }) {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "rounded-md px-3 py-2 text-sm font-medium transition-colors",
-                  active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
+                  "relative rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors",
+                  active
+                    ? "bg-accent text-accent-foreground after:absolute after:inset-x-3.5 after:-bottom-[0.4rem] after:h-0.5 after:rounded-full after:bg-gradient-to-r after:from-violet-500 after:to-fuchsia-500"
+                    : "text-muted-foreground hover:bg-muted/70 hover:text-foreground",
                 )}
               >
                 {item.label}
@@ -57,7 +63,7 @@ export function HeaderClient({ user }: { user: HeaderUser | null }) {
           <button
             type="button"
             onClick={openSearch}
-            className="hidden h-9 w-56 items-center gap-2 rounded-lg border border-border bg-card px-3 text-sm text-muted-foreground shadow-sm transition-colors hover:border-primary/40 hover:text-foreground lg:flex xl:w-64"
+            className="hidden h-9 w-56 items-center gap-2 rounded-lg border border-border/80 bg-card/60 px-3 text-sm text-muted-foreground shadow-sm backdrop-blur transition-colors hover:border-primary/50 hover:text-foreground lg:flex xl:w-64"
             aria-label="Search tools and pages"
           >
             <Search aria-hidden="true" className="size-4" />

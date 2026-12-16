@@ -15,6 +15,7 @@ import {
   FileImage,
   FileSpreadsheet,
   FileText,
+  Files,
   Filter,
   Fingerprint,
   GitCompare,
@@ -22,6 +23,7 @@ import {
   Hash,
   Images,
   KeyRound,
+  Landmark,
   Languages,
   Layers,
   Link as LinkIcon,
@@ -38,6 +40,7 @@ import {
   Pipette,
   QrCode,
   Receipt,
+  ReceiptText,
   RefreshCw,
   Regex,
   Replace,
@@ -45,6 +48,7 @@ import {
   Ruler,
   Scaling,
   Sigma,
+  Signature,
   Sparkles,
   StickyNote,
   Table,
@@ -52,6 +56,8 @@ import {
   TextWrap,
   Timer,
   Type,
+  Video,
+  Volume2,
   type LucideIcon,
 } from "lucide-react";
 import type { ToolIconName } from "@/modules/types";
@@ -110,6 +116,12 @@ export const TOOL_ICONS: Record<ToolIconName, LucideIcon> = {
   "file-spreadsheet": FileSpreadsheet,
   "arrow-left-right": ArrowLeftRight,
   route: Route,
+  files: Files,
+  video: Video,
+  signature: Signature,
+  "receipt-text": ReceiptText,
+  landmark: Landmark,
+  "volume-2": Volume2,
 };
 
 export function ToolIcon({ name, className }: { name: ToolIconName; className?: string }) {

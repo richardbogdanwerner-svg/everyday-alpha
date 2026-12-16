@@ -8,11 +8,12 @@
 
 ![EVERYDAY home page](docs/screenshots/home.png)
 
-54 everyday tools, one calm place. Merge a PDF, clean a list, squash an image, format JSON, count words, build a QR code — then get back to your day. Most tools run in your browser, so your files never leave your device. No ads, no pop-ups, no sign-up wall in the way.
+60 everyday tools, one calm place. Merge a PDF, organize its pages, build an invoice, record your screen, clean a list, squash an image, format JSON, count words, build a QR code — then get back to your day. Most tools run in your browser, so your files never leave your device. No ads, no pop-ups, no sign-up wall in the way.
 
 ## What works today
 
-- **54 real tools** in 9 categories: PDF merge and image-to-PDF, text utilities, image tools, productivity, calculators, developer utilities, AI utilities, finance and personal tools. Each tool has real logic, validation, loading and error states.
+- **60 real tools** in 9 categories: PDF merge, PDF Page Organizer and image-to-PDF, text utilities, image tools, productivity, calculators, developer utilities, AI utilities, finance and personal tools. Each tool has real logic, validation, loading and error states.
+- **6 premium tools**, free during the alpha: PDF Page Organizer, Invoice Generator, Signature Maker, Screen Recorder, Loan Calculator and Text to Speech.
 - **Works on phone, tablet and desktop**: one responsive layout from 360 px to wide screens, with a slide-down menu on small screens.
 - **Local-first workspace**: favorites, recent tools, notes, tasks and saved results in the browser.
 - **Command palette** with ⌘K / Ctrl+K, fuzzy matching, search history and keyboard navigation.
@@ -23,7 +24,7 @@
 - **Marketing pages, docs, legal templates**, sitemap, robots and per-tool SEO with JSON-LD.
 - **122 unit tests** for tool logic, entitlements, security helpers, prompts and search.
 
-Not built yet: workflow builder, cloud sync of the workspace, media (audio/video) tools, OCR and document text extraction. See [docs/limitations.md](docs/limitations.md).
+Not built yet: workflow builder, cloud sync of the workspace, audio recording, video editing, OCR and document text extraction. See [docs/limitations.md](docs/limitations.md).
 
 ## A look inside
 
@@ -130,7 +131,7 @@ GitHub Actions runs typecheck, lint, tests and the production build on every pus
 Suggested text for the repository's **About** field (350 character limit):
 
 ```
-54 everyday tools in one calm, fast workspace: merge PDFs, clean text, squash images, format JSON, count words and more. Files stay in your browser. Next.js 16, React 19, TypeScript. Alpha build.
+60 everyday tools in one calm, fast workspace: merge and organize PDFs, make invoices, record your screen, clean text, format JSON and more. Files stay in your browser. Next.js 16, React 19, TypeScript. Alpha build.
 ```
 
 Suggested topics:

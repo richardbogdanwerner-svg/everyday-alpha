@@ -3,6 +3,7 @@
 import * as React from "react";
 import { Input } from "@/components/ui/input";
 import { calculateDiscount, savingsProjection, splitBill } from "@/modules/calculators/logic";
+import { calculateLoan } from "@/modules/premium-tools/finance";
 import { ErrorAlert, Field, Stat } from "./shared";
 
 function money(value: number): string {
@@ -160,8 +161,90 @@ export function SavingsCalculatorTool() {
   );
 }
 
+export function LoanCalculatorTool() {
+  const [principal, setPrincipal] = React.useState("250000");
+  const [rate, setRate] = React.useState("6.5");
+  const [years, setYears] = React.useState("20");
+
+  const result = React.useMemo(() => {
+    if ([principal, rate, years].some((value) => value.trim() === "")) return null;
+    try {
+      return { ok: true as const, data: calculateLoan({ principal: Number(principal), annualRatePercent: Number(rate), years: Number(years) }) };
+    } catch (error) {
+      return { ok: false as const, error: (error as Error).message };
+    }
+  }, [principal, rate, years]);
+
+  const data = result?.ok ? result.data : null;
+
+  return (
+    <div className="space-y-4">
+      <div className="grid gap-4 sm:grid-cols-3">
+        <Field label="Loan amount ($)" htmlFor="loan-principal">
+          <Input id="loan-principal" type="number" min={0} step="100" inputMode="decimal" value={principal} onChange={(event) => setPrincipal(event.target.value)} />
+        </Field>
+        <Field label="Annual interest rate (%)" htmlFor="loan-rate" hint="Nominal yearly rate">
+          <Input id="loan-rate" type="number" min={0} max={100} step="0.01" inputMode="decimal" value={rate} onChange={(event) => setRate(event.target.value)} />
+        </Field>
+        <Field label="Term (years)" htmlFor="loan-years" hint="Up to 60 years">
+          <Input id="loan-years" type="number" min={0.1} max={60} step="0.5" inputMode="decimal" value={years} onChange={(event) => setYears(event.target.value)} />
+        </Field>
+      </div>
+      {result && !result.ok ? <ErrorAlert message={result.error} /> : null}
+      {data ? (
+        <>
+          <div className="rounded-xl border border-primary/30 bg-accent p-5" role="status">
+            <p className="text-xs font-medium uppercase tracking-wider text-accent-foreground">Monthly payment</p>
+            <p className="mt-1 text-4xl font-semibold tabular-nums tracking-tight">{money(data.monthlyPayment)}</p>
+            <p className="mt-1 text-xs text-muted-foreground">for {data.months} {data.months === 1 ? "month" : "months"}</p>
+          </div>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+            <Stat label="Total paid" value={money(data.totalPaid)} />
+            <Stat label="Total interest" value={money(data.totalInterest)} accent />
+            <Stat label="Interest share" value={`${(data.interestShare * 100).toFixed(1)}%`} hint="of everything you pay" />
+          </div>
+          <div className="h-2.5 overflow-hidden rounded-full bg-muted" aria-hidden="true">
+            <div className="h-full rounded-full bg-gradient-to-r from-primary via-fuchsia-500 to-cyan-400" style={{ width: `${Math.min(100, Math.max(0, data.interestShare * 100))}%` }} />
+          </div>
+          <details className="group overflow-hidden rounded-xl border border-border bg-card">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-medium [&_summary::-webkit-details-marker]:hidden">
+              Year-by-year breakdown
+              <span aria-hidden="true" className="text-muted-foreground transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <div className="overflow-x-auto border-t border-border">
+              <table className="w-full min-w-[420px] text-left text-sm">
+                <caption className="sr-only">Loan balance by year</caption>
+                <thead className="bg-muted/50 text-xs uppercase tracking-wider text-muted-foreground">
+                  <tr>
+                    <th scope="col" className="px-3 py-2 font-medium">Year</th>
+                    <th scope="col" className="px-3 py-2 font-medium">Principal paid</th>
+                    <th scope="col" className="px-3 py-2 font-medium">Interest paid</th>
+                    <th scope="col" className="px-3 py-2 font-medium">Balance left</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {data.schedule.map((row) => (
+                    <tr key={row.year} className="border-t border-border">
+                      <td className="px-3 py-1.5 text-muted-foreground">{row.year}</td>
+                      <td className="px-3 py-1.5 font-mono text-xs tabular-nums">{money(row.principalPaid)}</td>
+                      <td className="px-3 py-1.5 font-mono text-xs tabular-nums">{money(row.interestPaid)}</td>
+                      <td className="px-3 py-1.5 font-mono text-xs tabular-nums">{money(row.balance)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <p className="text-xs text-muted-foreground">Estimate only: fixed rate, one payment each month, no fees or insurance. Rounding may differ from your bank by a few cents.</p>
+        </>
+      ) : null}
+    </div>
+  );
+}
+
 export const FINANCE_TOOLS = {
   "discount-calculator": DiscountCalculatorTool,
   "split-bill-calculator": SplitBillCalculatorTool,
   "savings-calculator": SavingsCalculatorTool,
+  "loan-calculator": LoanCalculatorTool,
 } as const;

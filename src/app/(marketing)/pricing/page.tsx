@@ -42,10 +42,12 @@ export default async function PricingPage() {
     <div className="site-container py-10 sm:py-14">
       <div className="mx-auto max-w-2xl text-center">
         <p className="text-xs font-semibold uppercase tracking-widest text-primary">Pricing</p>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Start free. Upgrade when you need more.</h1>
+        <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
+          Start free. <span className="text-gradient">Upgrade when you need more.</span>
+        </h1>
         <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-          Every plan includes all browser tools. Paid plans add AI credits, higher limits and team features. Prices are
-          managed in the admin system and can change without a redeploy.
+          Every plan includes all browser tools, including the premium tools during the alpha. Paid plans add AI credits,
+          higher limits and team features. Prices are managed in the admin system and can change without a redeploy.
         </p>
       </div>
 
@@ -63,13 +65,17 @@ export default async function PricingPage() {
         {plans.map((plan) => (
           <div
             key={plan.id}
-            className={`flex flex-col rounded-2xl border bg-card p-5 ${plan.popular ? "border-primary shadow-lg ring-1 ring-primary/20" : "border-border"}`}
+            className={`shine-card card-lift flex flex-col rounded-2xl border p-5 backdrop-blur-xl ${
+              plan.popular
+                ? "border-transparent bg-[linear-gradient(color-mix(in_oklab,var(--card)_88%,transparent),color-mix(in_oklab,var(--card)_88%,transparent))_padding-box,linear-gradient(135deg,#8b5cf6,#ec4899,#06b6d4)_border-box] shadow-[0_24px_60px_-28px_rgba(139,92,246,0.85)]"
+                : "border-border/80 bg-card/75"
+            }`}
           >
             <div className="flex items-center justify-between">
               <h2 className="text-base font-semibold">{plan.name}</h2>
               {plan.popular ? <Badge>Most popular</Badge> : null}
             </div>
-            <p className="mt-3 text-3xl font-semibold tracking-tight">
+                          <p className={`mt-3 text-3xl font-bold tracking-tight ${plan.popular ? "text-gradient" : ""}`}>
               {plan.contactSales ? "Custom" : formatPrice(plan.priceMonthlyUsd)}
               {!plan.contactSales ? <span className="text-sm font-normal text-muted-foreground"> / month</span> : null}
             </p>
