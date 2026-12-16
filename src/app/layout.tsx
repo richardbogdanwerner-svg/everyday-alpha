@@ -16,6 +16,9 @@ export const metadata: Metadata = {
   applicationName: siteConfig.name,
   keywords: [
     "everyday tools",
+    "premium tools",
+    "invoice generator",
+    "screen recorder",
     "online tools",
     "pdf tools",
     "text tools",
@@ -54,8 +57,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
-    { media: "(prefers-color-scheme: dark)", color: "#09090b" },
+    { media: "(prefers-color-scheme: light)", color: "#fbfaff" },
+    { media: "(prefers-color-scheme: dark)", color: "#06050e" },
   ],
 };
 
@@ -63,6 +66,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" suppressHydrationWarning className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <body className="min-h-dvh bg-background font-sans text-foreground">
+        <div className="ambient-bg" aria-hidden="true">
+          <span className="aurora-blob aurora-blob-1" />
+          <span className="aurora-blob aurora-blob-2" />
+          <span className="aurora-blob aurora-blob-3" />
+        </div>
         <a
           href="#main"
           className="sr-only z-50 rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground focus:not-sr-only focus:fixed focus:left-4 focus:top-4"

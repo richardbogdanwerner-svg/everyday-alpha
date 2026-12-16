@@ -4,8 +4,9 @@ These are real gaps in this version. They are listed so nobody assumes more than
 
 ## Tools
 
-- **54 of the 100 listed tools are implemented.** The rest are not listed in the catalog, so there are no dead links.
-- Not built: PDF split/compress, PDF to image, OCR, document text extraction, file format conversion, batch processing, markdown editor, grammar assistant, image metadata, screenshot beautifier, cropper, background remover, habit tracker, daily planner, calendar, countdown, time zone converter, meeting planner, geometry calculator, temperature converter (covered by the unit converter), currency converter (needs a rates service), JSON validator (covered by the formatter), six AI tools, expense/budget/subscription trackers, invoice generator, all audio and video tools, bookmark manager, clipboard utility, knowledge base, uptime checker, QR scanner.
+- **60 of the 100 listed tools are implemented.** The rest are not listed in the catalog, so there are no dead links.
+- Not built: PDF split into separate files, PDF compress, PDF to image, OCR, document text extraction, file format conversion, batch processing, markdown editor, grammar assistant, image metadata, screenshot beautifier, cropper, background remover, habit tracker, daily planner, calendar, countdown, time zone converter, meeting planner, geometry calculator, temperature converter (covered by the unit converter), currency converter (needs a rates service), JSON validator (covered by the formatter), six AI tools, expense/budget/subscription trackers, audio recording, video editing, bookmark manager, clipboard utility, knowledge base, uptime checker, QR scanner.
+- Premium tools are free to use during the alpha; plan-based limits for them are not enforced yet.
 - The scientific calculator supports single-argument functions only.
 
 ## Workspace

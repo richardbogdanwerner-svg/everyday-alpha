@@ -13,6 +13,9 @@ const badgeVariants = cva(
         success: "border-transparent bg-success/10 text-success",
         warning: "border-transparent bg-warning/10 text-warning",
         destructive: "border-transparent bg-destructive/10 text-destructive",
+        premium:
+          "border-amber-400/60 bg-gradient-to-r from-amber-400/25 via-yellow-300/20 to-orange-400/25 text-amber-800 dark:text-amber-200",
+        glass: "border-white/15 bg-white/10 text-white backdrop-blur",
       },
     },
     defaultVariants: { variant: "default" },

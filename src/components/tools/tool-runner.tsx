@@ -76,6 +76,14 @@ const DiscountCalculatorTool = dynamic(() => import("./finance-tools").then((m) 
 const SplitBillCalculatorTool = dynamic(() => import("./finance-tools").then((m) => m.SplitBillCalculatorTool), { loading });
 const SavingsCalculatorTool = dynamic(() => import("./finance-tools").then((m) => m.SavingsCalculatorTool), { loading });
 
+const LoanCalculatorTool = dynamic(() => import("./finance-tools").then((m) => m.LoanCalculatorTool), { loading });
+
+const PdfOrganizerTool = dynamic(() => import("./pdf-organizer-tool").then((m) => m.PdfOrganizerTool), { loading });
+const InvoiceTool = dynamic(() => import("./invoice-tool").then((m) => m.InvoiceTool), { loading });
+const SignatureMakerTool = dynamic(() => import("./premium-tools").then((m) => m.SignatureMakerTool), { loading });
+const ScreenRecorderTool = dynamic(() => import("./premium-tools").then((m) => m.ScreenRecorderTool), { loading });
+const TextToSpeechTool = dynamic(() => import("./premium-tools").then((m) => m.TextToSpeechTool), { loading });
+
 const AiUtilityTool = dynamic(() => import("./ai-tools").then((m) => m.AiUtilityTool), { loading });
 
 type Runner = React.ComponentType<{ slug?: string; toolName?: string }>;
@@ -138,6 +146,12 @@ const RUNNERS: Record<string, Runner> = {
   "discount-calculator": DiscountCalculatorTool,
   "split-bill-calculator": SplitBillCalculatorTool,
   "savings-calculator": SavingsCalculatorTool,
+  "pdf-page-organizer": PdfOrganizerTool,
+  "invoice-generator": InvoiceTool,
+  "signature-maker": SignatureMakerTool,
+  "screen-recorder": ScreenRecorderTool,
+  "text-to-speech": TextToSpeechTool,
+  "loan-calculator": LoanCalculatorTool,
   "ai-summarizer": aiRunner("ai-summarizer"),
   "ai-translator": aiRunner("ai-translator"),
   "ai-email-writer": aiRunner("ai-email-writer"),

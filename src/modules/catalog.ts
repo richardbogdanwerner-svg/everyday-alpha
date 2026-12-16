@@ -103,6 +103,30 @@ export const TOOLS: ToolDefinition[] = [
     ],
   },
 
+  {
+    slug: "pdf-page-organizer",
+    name: "PDF Page Organizer",
+    description: "Delete, reorder and rotate pages in a PDF, then save a clean copy. All in your browser.",
+    category: "file",
+    icon: "files",
+    engine: "browser",
+    minPlan: "free",
+    premium: true,
+    keywords: ["pdf organizer", "delete pdf pages", "rotate pdf", "reorder pages", "split pdf"],
+    howTo: [
+      "Choose a PDF file. EVERYDAY reads its pages on your device.",
+      "Move pages up or down, rotate them, or remove the pages you do not need.",
+      "Click Save PDF to download the new document.",
+    ],
+    docs: "The tool reads the real page count and page sizes from your PDF. The original file is never changed. Password-protected PDFs are rejected with a clear message. Up to 25 MB and 400 pages per file.",
+    faq: [
+      {
+        question: "Can I undo a removed page?",
+        answer: "Yes, while the page is open. The original file on your device is never modified, so you can also choose the file again and start over.",
+      },
+    ],
+  },
+
   // ── Text & Writing ─────────────────────────────────────────
   {
     slug: "word-counter",
@@ -311,6 +335,24 @@ export const TOOLS: ToolDefinition[] = [
       "Copy the joined text.",
     ],
     docs: "One paragraph mode joins every line with a single space. Keep separate paragraphs mode joins lines inside each paragraph and leaves one blank line between paragraphs.",
+  },
+
+  {
+    slug: "text-to-speech",
+    name: "Text to Speech",
+    description: "Read text out loud with your device voices. Change the voice, speed and pitch, and pause at any time.",
+    category: "text",
+    icon: "volume-2",
+    engine: "browser",
+    minPlan: "free",
+    premium: true,
+    keywords: ["text to speech", "read aloud", "tts", "voice", "listen"],
+    howTo: [
+      "Paste or type the text you want to hear.",
+      "Pick a voice and adjust the speed and pitch.",
+      "Click Read aloud. Use Pause, Resume and Stop to control playback.",
+    ],
+    docs: "Speech is created by your browser and operating system with the Speech Synthesis API. Your text is not sent to EVERYDAY. The voices you see depend on your device, and some voices need an internet connection.",
   },
 
   // ── Developer Utilities ────────────────────────────────────
@@ -705,6 +747,24 @@ export const TOOLS: ToolDefinition[] = [
     ],
   },
 
+  {
+    slug: "signature-maker",
+    name: "Signature Maker",
+    description: "Draw your signature with a mouse, finger or pen and download it as a transparent PNG.",
+    category: "image",
+    icon: "signature",
+    engine: "browser",
+    minPlan: "free",
+    premium: true,
+    keywords: ["signature", "draw signature", "signature png", "digital signature", "autograph"],
+    howTo: [
+      "Draw your signature in the box with a mouse, finger or pen.",
+      "Pick an ink color and pen width. Use Undo or Clear to fix a stroke.",
+      "Click Download PNG to save a transparent image for documents.",
+    ],
+    docs: "The drawing happens on a canvas on your device. The PNG has a transparent background and a high resolution of 1000 × 360 pixels, so it stays sharp on contracts and forms.",
+  },
+
   // ── Productivity ───────────────────────────────────────────
   {
     slug: "pomodoro-timer",
@@ -765,6 +825,30 @@ export const TOOLS: ToolDefinition[] = [
       "Check the live clocks for common cities.",
       "Add any time zone from the full list.",
       "Use the converter to plan a meeting across zones.",
+    ],
+  },
+
+  {
+    slug: "screen-recorder",
+    name: "Screen Recorder",
+    description: "Record your screen, a window or a browser tab and download the video. Pause, resume and add your microphone.",
+    category: "productivity",
+    icon: "video",
+    engine: "browser",
+    minPlan: "free",
+    premium: true,
+    keywords: ["screen recorder", "record screen", "screen capture", "record tab", "video"],
+    howTo: [
+      "Click Start recording and, when your browser asks, pick a screen, window or tab.",
+      "Pause or resume at any time. Turn on the microphone option to add your voice.",
+      "Click Stop, play the preview, then download the recording.",
+    ],
+    docs: "Recording uses the Screen Capture and MediaRecorder APIs of your browser. The video never leaves your device. Screen recording needs a secure page (https:// or localhost) and a modern desktop browser; most mobile browsers do not support it. The file is saved as WebM, or MP4 when the browser records MP4.",
+    faq: [
+      {
+        question: "Why is there no sound in my recording?",
+        answer: "Screen audio is only captured for a shared browser tab, and only when you tick the share-audio box in the browser dialog. Turn on the microphone option to add your voice.",
+      },
     ],
   },
 
@@ -862,6 +946,47 @@ export const TOOLS: ToolDefinition[] = [
       "See the final balance, total contributions and interest earned.",
     ],
     docs: "This is an estimate. It assumes deposits happen at the end of each month and interest compounds monthly. It does not include taxes, fees or inflation.",
+  },
+
+  {
+    slug: "loan-calculator",
+    name: "Loan Calculator",
+    description: "Find the monthly payment, total interest and full year-by-year breakdown for any fixed-rate loan.",
+    category: "finance",
+    icon: "landmark",
+    engine: "browser",
+    minPlan: "free",
+    premium: true,
+    keywords: ["loan calculator", "mortgage", "monthly payment", "amortization", "interest"],
+    howTo: [
+      "Enter the loan amount, the annual interest rate and the term in years.",
+      "Read the monthly payment, total paid and total interest.",
+      "Open the year-by-year breakdown to see how the balance falls.",
+    ],
+    docs: "The monthly payment uses the standard annuity formula with monthly compounding. The last payment is adjusted by a few cents so the balance ends at exactly zero. The result is an estimate and does not include fees, insurance or taxes.",
+  },
+  {
+    slug: "invoice-generator",
+    name: "Invoice Generator",
+    description: "Create a clean, professional invoice with line items, tax and totals and download it as a PDF.",
+    category: "finance",
+    icon: "receipt-text",
+    engine: "browser",
+    minPlan: "free",
+    premium: true,
+    keywords: ["invoice", "invoice generator", "invoice pdf", "billing", "freelance"],
+    howTo: [
+      "Add your name or business and the client details.",
+      "Fill in the invoice number, dates and line items. Add tax if it applies.",
+      "Check the live total, then click Download invoice PDF.",
+    ],
+    docs: "The PDF is built on your device with your browser. Totals are calculated to whole cents, and long descriptions wrap onto extra lines. The invoice uses a three-letter currency code such as USD or EUR so it opens correctly on every device. Many other invoice tools charge for this; it is free here.",
+    faq: [
+      {
+        question: "Is my invoice data stored?",
+        answer: "No. The invoice is created in your browser and downloaded directly. Close or refresh the page and the data is gone.",
+      },
+    ],
   },
 
   // ── AI Utilities ───────────────────────────────────────────

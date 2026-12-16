@@ -66,7 +66,13 @@ export type ToolIconName =
   | "table"
   | "file-spreadsheet"
   | "arrow-left-right"
-  | "route";
+  | "route"
+  | "files"
+  | "video"
+  | "signature"
+  | "receipt-text"
+  | "landmark"
+  | "volume-2";
 
 export interface ToolFaq {
   question: string;
@@ -84,6 +90,8 @@ export interface ToolDefinition {
   engine: ToolEngine;
   /** Minimum plan required. Enforced in the UI and on the server for AI tools. */
   minPlan: PlanId;
+  /** Premium tools are the heavy-duty utilities. They are free to use during the alpha. */
+  premium?: boolean;
   keywords: string[];
   howTo: string[];
   faq?: ToolFaq[];
