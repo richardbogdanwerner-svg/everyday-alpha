@@ -13,7 +13,18 @@ const eslintConfig = defineConfig([
       ],
     },
   },
-  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts", "coverage/**"]),
+  globalIgnores([
+    ".next/**",
+    "out/**",
+    "build/**",
+    "next-env.d.ts",
+    "coverage/**",
+    "mobile/**",
+    "electron-app/**",
+    "android/**",
+    "ios/**",
+    "dist-app/**",
+  ]),
 ]);
 
 export default eslintConfig;

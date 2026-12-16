@@ -2,13 +2,45 @@
 
 **Everything. Simplified.** A unified digital workspace with everyday tools, a personal workspace, an AI assistant and subscription infrastructure.
 
-**Status: alpha (`v0.1.0-alpha.1`).** The tools work, but the app is not production-ready. Expect breaking changes and unfinished areas. Read [Honest status](#honest-status) before you use it.
+**Status: alpha (`v0.1.0-alpha.2`).** The tools work, but the app is not production-ready. Expect breaking changes and unfinished areas. Read [Honest status](#honest-status) before you use it.
 
 ![Status: alpha](https://img.shields.io/badge/status-alpha-orange)
 
 ![EVERYDAY home page](docs/screenshots/home.png)
 
-60 everyday tools, one calm place. Merge a PDF, organize its pages, build an invoice, record your screen, clean a list, squash an image, format JSON, count words, build a QR code — then get back to your day. Most tools run in your browser, so your files never leave your device. No ads, no pop-ups, no sign-up wall in the way.
+60 everyday tools, one calm place. Merge a PDF, organize its pages, build an invoice, record your screen, clean a list, squash an image, format JSON, count words, build a QR code — then get back to your day. Most tools run on your device, so your files never leave it. No ads, no pop-ups, no sign-up wall in the way.
+
+## Get the app (PC and phone)
+
+EVERYDAY is a real app. It opens in its own window on a computer, and as a normal app icon on a phone. No browser tab, no address bar.
+
+Download the files from the [Releases page](https://github.com/richardbogdanwerner-svg/everyday-alpha/releases/latest):
+
+| Device | File to download | How to start |
+| --- | --- | --- |
+| Windows 10/11 | `everyday-0.1.0-alpha.2-windows-setup.exe` | Run the installer. `everyday-0.1.0-alpha.2-windows-portable.exe` runs without an install. |
+| macOS | `everyday-0.1.0-alpha.2-mac-arm64.dmg` (Apple chip) or `...-mac-x64.dmg` (Intel) | Open the file, then right-click the app and choose **Open**. |
+| Linux | `everyday-0.1.0-alpha.2-linux-x64.AppImage` | Run `chmod +x` on the file, then run it. |
+| Android 8 or newer | `everyday-0.1.0-alpha.2-android.apk` | Allow **Install unknown apps** for the browser or file manager, then install it. |
+| iPhone / iPad | The Xcode project in `ios/` | Open it in Xcode on a Mac and build it with your Apple account. A ready-made file is not included. |
+
+What each app has:
+
+- **PC app (Windows, macOS, Linux)**: the full app in a desktop window. All 60 tools work offline. Accounts, AI tools and billing show a setup notice until you set the server keys (see [Enable server features](#enable-server-features)); for the desktop app, set those variables in your system environment before you start it or build it.
+- **Android app**: the 56 browser tools work offline, on the phone, with no network. The 4 AI tools show a notice that they need the online version. There are no accounts, dashboard or billing in the phone app.
+- **iPhone / iPad app**: the `ios/App` project has the same offline pages as Android. It was not compiled or signed in this repository, because that needs a Mac and an Apple account.
+
+The installers are not code-signed yet. Windows SmartScreen may ask you to confirm (**More info → Run anyway**), and macOS asks you to right-click and choose **Open** the first time.
+
+GitHub Actions builds all app files with [.github/workflows/apps.yml](.github/workflows/apps.yml). To start a new build, push a version tag such as `v0.1.0-alpha.2`, or run the **Apps** workflow by hand from the Actions tab. The workflow adds the files to the GitHub release for that tag.
+
+### The browser version still works
+
+The web version is still there for a quick look, and it installs as a Progressive Web App (PWA):
+
+- Open the site in Chrome or Edge on a computer, or in Chrome or Safari on a phone.
+- Windows or macOS: click the **Install** icon in the address bar, then **Install**. Phone: open the browser menu and choose **Add to Home screen**.
+- For a public address, deploy the repository (see [docs/deployment.md](docs/deployment.md)). Vercel gives you a link like `everyday-alpha.vercel.app`.
 
 ## What works today
 
@@ -95,7 +127,31 @@ On Linux or macOS, run `./start.sh` instead.
 
 Your computer must stay on. If Windows asks about the firewall, allow access on private networks.
 
-This is a local web app, not an `.exe` installer. It opens in your browser and needs no admin rights. There is no Android or iOS package: the phone uses the address above, or the hosted site when you deploy it.
+This section is only for using the website on a phone without the app. For the real phone app, see [Get the app (PC and phone)](#get-the-app-pc-and-phone).
+
+## Build the apps yourself
+
+**Desktop app.** Run the app from source, or build the installer for the operating system you are on:
+
+```bash
+npm run desktop:start        # open the desktop window from source
+npm run desktop:build        # build the app server into electron-app/runtime
+npm run desktop:package      # build the installer into dist-app/
+```
+
+The Windows installer must be built on Windows, the macOS disk image on macOS, and the Linux file on Linux. GitHub Actions does all three for you.
+
+**Android app.** You need JDK 21 and the Android SDK (platform 37).
+
+```bash
+npm run mobile:web           # build the offline phone pages into mobile/out
+npx cap sync android         # copy the pages into android/
+cd android && ./gradlew assembleDebug
+```
+
+The package is written to `android/app/build/outputs/apk/debug/app-debug.apk`. On Windows use `gradlew.bat` instead of `./gradlew`. The app icons and splash screens come from `assets/logo.svg`; regenerate them with `npm run mobile:icons`.
+
+**iPhone app.** On a Mac with Xcode, open `ios/App/App.xcodeproj` (or the Swift package in `ios/App`), pick your team in the signing settings, and run it on a phone or simulator. Run `npm run mobile:web && npx cap sync ios` first after you change the phone pages.
 
 ## Publish to GitHub
 
@@ -105,7 +161,7 @@ This is a local web app, not an `.exe` installer. It opens in your browser and n
 2. Create the empty repository `everyday-alpha` at https://github.com/new. Set owner `richardbogdanwerner-svg`, visibility Public, and add no README.
 3. Double-click `publish.bat` in the project folder. Sign in to GitHub when the browser asks.
 
-The script makes the local repository, adds the remote, pushes `main` and the `v0.1.0-alpha.1` tag, and explains any error in plain words. To publish to a different repository, drag the folder onto a terminal and run `publish.bat https://github.com/you/your-repo.git`. On Linux or macOS, run `./publish.sh` the same way.
+The script makes the local repository, adds the remote, pushes `main` and the `v0.1.0-alpha.2` tag, and explains any error in plain words. To publish to a different repository, drag the folder onto a terminal and run `publish.bat https://github.com/you/your-repo.git`. On Linux or macOS, run `./publish.sh` the same way.
 
 ### Replace the files in a repo that already exists
 
@@ -155,6 +211,13 @@ To deploy the site from the same repository, see [docs/deployment.md](docs/deplo
 | `npm run typecheck` | TypeScript, no emit |
 | `npm test` | Unit tests (Vitest) |
 | `npm run seed` | Regenerate `supabase/seed.sql` from the catalog |
+| `npm run desktop:start` | Open the desktop app window from source |
+| `npm run desktop:build` | Build the Next.js server that the desktop app carries |
+| `npm run desktop:package` | Build the desktop installer for the current OS (also `:win`, `:mac`, `:linux`) |
+| `npm run mobile:web` | Build the offline phone pages into `mobile/out` |
+| `npm run mobile:sync` | Build the phone pages and copy them into the Android and iOS projects |
+| `npm run mobile:android` | Build the phone pages and the debug Android package |
+| `npm run mobile:icons` | Regenerate the Android icons and splash screens from `assets/logo.svg` |
 
 ## Enable server features
 
@@ -174,6 +237,12 @@ src/
   features/       authentication, workspace, search
   lib/            supabase, auth, security, subscriptions, payments
   modules/        pure tool logic + catalog (single source of truth)
+electron-app/     desktop app window (Electron main process, loading page, icon)
+mobile/           offline phone pages (static Next.js build)
+android/          Android app project (Capacitor)
+ios/              iPhone and iPad app project (Capacitor)
+assets/           logo source for the phone app icons and splash screens
+scripts/          helper scripts (desktop runtime, seed, icons)
 supabase/
   migrations/     schema, RLS, triggers, credit function
   seed.sql        plans and the tool registry (generated)
@@ -188,5 +257,7 @@ MIT. See [LICENSE](LICENSE).
 ## Honest status
 
 TypeScript, ESLint, unit tests and the production build pass in this repository. The Supabase, OpenAI and Stripe paths are implemented but were **not run against live services**, because no credentials were available. Treat them as untested until you run them in a staging project.
+
+The desktop installers and the Android package are built by GitHub Actions, but they were not run on a real Windows, macOS or Android device by the project author. The desktop window was not opened in the build environment. On a phone, the offline pages were checked in a desktop browser. Install one and try it before you depend on it.
 
 No regulatory certification (for example SOC 2 or GDPR certification) is claimed. The privacy and terms pages are plain-language templates, not legal advice.

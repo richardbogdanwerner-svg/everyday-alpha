@@ -1,9 +1,14 @@
 {
   "name": "everyday",
-  "version": "0.1.0-alpha.1",
+  "version": "0.1.0-alpha.2",
   "private": true,
   "license": "MIT",
   "description": "EVERYDAY — Everything. Simplified. A global all-in-one digital utility workspace.",
+  "author": "EVERYDAY",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/richardbogdanwerner-svg/everyday-alpha.git"
+  },
   "engines": {
     "node": ">=20"
   },
@@ -15,7 +20,17 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "seed": "node scripts/generate-seed.mjs"
+    "seed": "node scripts/generate-seed.mjs",
+    "desktop:build": "next build && node scripts/prepare-desktop.mjs",
+    "desktop:start": "electron electron-app/main.cjs",
+    "desktop:package": "npm run desktop:build && electron-builder",
+    "desktop:package:win": "npm run desktop:build && electron-builder --win",
+    "desktop:package:mac": "npm run desktop:build && electron-builder --mac",
+    "desktop:package:linux": "npm run desktop:build && electron-builder --linux",
+    "mobile:web": "next build mobile",
+    "mobile:sync": "npm run mobile:web && cap sync",
+    "mobile:android": "npm run mobile:web && cap sync android && cd android && ./gradlew assembleDebug",
+    "mobile:icons": "capacitor-assets generate --android --iconBackgroundColor '#f3f0fc' --iconBackgroundColorDark '#100d20' --splashBackgroundColor '#06050e' --splashBackgroundColorDark '#06050e'"
   },
   "dependencies": {
     "@supabase/ssr": "0.12.7",
@@ -35,15 +50,106 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/ios": "^9.2.0",
     "@tailwindcss/postcss": "4.3.5",
     "@types/node": "24.10.1",
     "@types/qrcode": "1.5.6",
     "@types/react": "19.2.7",
     "@types/react-dom": "19.2.3",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
     "eslint": "9.39.2",
     "eslint-config-next": "16.5.1",
     "tailwindcss": "4.3.5",
     "typescript": "5.9.3",
     "vitest": "5.1.2"
+  },
+  "build": {
+    "appId": "app.everyday.desktop",
+    "productName": "EVERYDAY",
+    "copyright": "Copyright © 2026 EVERYDAY",
+    "directories": {
+      "app": "electron-app",
+      "output": "dist-app",
+      "buildResources": "electron-app/build"
+    },
+    "files": [
+      "main.cjs",
+      "loading.html",
+      "assets/**/*",
+      "!node_modules/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "electron-app",
+        "to": "web",
+        "filter": [
+          "runtime/**/*",
+          "!runtime/.next/cache/**",
+          "!runtime/**/*.map"
+        ]
+      }
+    ],
+    "asar": true,
+    "win": {
+      "icon": "electron-app/build/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "shortcutName": "EVERYDAY",
+      "artifactName": "everyday-${version}-windows-setup.${ext}"
+    },
+    "portable": {
+      "artifactName": "everyday-${version}-windows-portable.${ext}"
+    },
+    "mac": {
+      "icon": "electron-app/build/icon.png",
+      "category": "public.app-category.productivity",
+      "identity": null,
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "artifactName": "everyday-${version}-mac-${arch}.${ext}"
+    },
+    "linux": {
+      "icon": "electron-app/build/icon.png",
+      "category": "Utility",
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "everyday-${version}-linux-${arch}.${ext}"
+    }
   }
 }
