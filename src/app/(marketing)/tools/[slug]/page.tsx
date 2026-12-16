@@ -155,7 +155,7 @@ export default async function ToolPage({ params }: PageProps) {
                   {engine.label}
                 </Badge>
                 <Badge variant="outline">
-                  {tool.engine === "ai" ? "Uses plan credits" : tool.premium ? "Free during alpha" : "Free · no sign-up"}
+                  {tool.engine === "ai" ? "Uses plan credits" : tool.premium ? "Free during the alpha" : "Free · no sign-up"}
                 </Badge>
                 <Badge variant="success">
                   <Check aria-hidden="true" className="size-3" />

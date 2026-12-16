@@ -120,6 +120,25 @@ export function SettingsPanel({
       </section>
 
       {configured && email ? (
+        <section className="rounded-xl border border-border bg-card p-5">
+          <h2 className="flex items-center gap-2 text-base font-semibold">
+            <KeyRound aria-hidden="true" className="size-4 text-primary" /> Password
+          </h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Change your password, or start a reset if you no longer know it.
+          </p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <ButtonLink href="/reset-password" variant="outline">
+              <KeyRound aria-hidden="true" /> Set a new password
+            </ButtonLink>
+            <ButtonLink href="/forgot-password" variant="outline">
+              Send me a reset link
+            </ButtonLink>
+          </div>
+        </section>
+      ) : null}
+
+      {configured && email ? (
         <section className="rounded-xl border border-destructive/40 bg-card p-5">
           <h2 className="flex items-center gap-2 text-base font-semibold text-destructive">
             <TriangleAlert aria-hidden="true" className="size-4" /> Danger zone

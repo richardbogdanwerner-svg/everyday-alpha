@@ -59,7 +59,7 @@ const FAQS = [
   },
   {
     q: "What are premium tools?",
-    a: "Premium tools are the heavy-duty utilities: PDF Page Organizer, Invoice Generator, Signature Maker, Screen Recorder, Loan Calculator and Text to Speech. They are free to use during the alpha.",
+    a: "Premium tools are the heavy-duty utilities: PDF Page Organizer, Invoice Generator, Signature Maker, Screen Recorder, Loan Calculator and Text to Speech. They are free to use during the alpha. If they ever move behind a plan, you will see the plan on the tool page before you open it.",
   },
   {
     q: "Do my files get uploaded?",
@@ -158,7 +158,7 @@ export default function LandingPage() {
                     <ToolIcon name={tool.icon} className="size-4" />
                   </span>
                   {tool.premium ? (
-                    <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/50 bg-gradient-to-r from-amber-400/20 to-fuchsia-400/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-200">
+                    <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/50 bg-gradient-to-r from-amber-400/20 to-fuchsia-400/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-600 dark:text-amber-200">
                       <Crown aria-hidden="true" className="size-3" />
                       Premium
                     </span>
@@ -226,7 +226,7 @@ export default function LandingPage() {
           <div className="pointer-events-none absolute -bottom-28 left-1/3 size-72 rounded-full bg-cyan-400/20 blur-3xl" aria-hidden="true" />
           <div className="relative flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-2xl">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/40 bg-amber-300/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-amber-200">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/40 bg-amber-300/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-amber-600 dark:text-amber-200">
                 <Crown aria-hidden="true" className="size-3.5" />
                 Premium tools
               </span>
@@ -256,17 +256,17 @@ export default function LandingPage() {
                 className="group relative flex flex-col gap-2 rounded-2xl border border-white/10 bg-white/[0.06] p-5 backdrop-blur transition-all duration-200 hover:-translate-y-1 hover:border-amber-300/50 hover:bg-white/[0.1] hover:shadow-[0_18px_40px_-20px_rgba(251,191,36,0.55)]"
               >
                 <div className="flex items-start justify-between gap-3">
-                  <span className="flex size-10 items-center justify-center rounded-xl bg-gradient-to-br from-amber-300/30 via-fuchsia-400/20 to-violet-400/20 text-amber-200">
+                  <span className="flex size-10 items-center justify-center rounded-xl bg-gradient-to-br from-amber-300/30 via-fuchsia-400/20 to-violet-400/20 text-amber-600 dark:text-amber-200">
                     <ToolIcon name={tool.icon} className="size-4" />
                   </span>
-                  <span className="inline-flex items-center gap-1 rounded-full border border-amber-300/30 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-amber-200">
+                  <span className="inline-flex items-center gap-1 rounded-full border border-amber-300/30 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-amber-600 dark:text-amber-200">
                     <Crown aria-hidden="true" className="size-3" />
                     Premium
                   </span>
                 </div>
                 <h3 className="mt-2 text-base font-semibold">{tool.name}</h3>
                 <p className="text-sm leading-relaxed text-white/65">{tool.description}</p>
-                <span className="mt-auto pt-3 inline-flex items-center gap-1 text-xs font-medium text-amber-200">
+                <span className="mt-auto pt-3 inline-flex items-center gap-1 text-xs font-medium text-amber-600 dark:text-amber-200">
                   Open tool
                   <ArrowRight aria-hidden="true" className="size-3.5 transition-transform group-hover:translate-x-0.5" />
                 </span>
@@ -472,7 +472,7 @@ export default function LandingPage() {
         <div className="premium-panel relative overflow-hidden rounded-3xl px-6 py-14 text-center sm:px-12">
           <div className="pointer-events-none absolute inset-x-0 -top-24 mx-auto h-56 w-2/3 rounded-full bg-violet-500/40 blur-3xl" aria-hidden="true" />
           <div className="pointer-events-none absolute -bottom-24 right-10 size-56 rounded-full bg-cyan-400/25 blur-3xl" aria-hidden="true" />
-          <p className="relative text-xs font-semibold uppercase tracking-widest text-amber-200">One tab. Everything you need.</p>
+          <p className="relative text-xs font-semibold uppercase tracking-widest text-amber-600 dark:text-amber-200">One tab. Everything you need.</p>
           <h2 className="relative mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
             Open a tool. <span className="text-gradient-warm">Get it done.</span>
           </h2>

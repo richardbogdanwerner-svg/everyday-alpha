@@ -19,6 +19,10 @@ export interface InvoiceData {
   currency: string;
   items: InvoiceLine[];
   taxPercent: number;
+  /** Discount taken off the subtotal, in percent. Optional. */
+  discountPercent?: number;
+  /** Money already received, for example a deposit. Optional. */
+  amountPaid?: number;
   notes: string;
 }
 
@@ -84,7 +88,9 @@ export async function buildInvoicePdf(data: InvoiceData): Promise<Uint8Array> {
   if (!toName) throw new Error("Add the client name.");
   const items = data.items.filter((item) => safeText(item.description) !== "" || lineTotal(item) > 0);
   if (items.length === 0) throw new Error("Add at least one invoice line with a description.");
-  const totals = calculateInvoiceTotals(items, data.taxPercent);
+  const discountPercent = data.discountPercent ?? 0;
+  const amountPaid = data.amountPaid ?? 0;
+  const totals = calculateInvoiceTotals(items, data.taxPercent, { discountPercent, amountPaid });
 
   const pdf = await PDFDocument.create();
   const font = await pdf.embedFont(StandardFonts.Helvetica);
@@ -217,12 +223,19 @@ export async function buildInvoicePdf(data: InvoiceData): Promise<Uint8Array> {
     y -= strong ? 24 : 17;
   }
 
-  ensureSpace(110);
+  ensureSpace(150);
   totalRow("Subtotal", formatInvoiceMoney(totals.subtotal, currency));
+  if (totals.discountAmount > 0) {
+    totalRow(`Discount (${discountPercent}%)`, `-${formatInvoiceMoney(totals.discountAmount, currency)}`);
+  }
   totalRow(`Tax (${Number.isFinite(data.taxPercent) ? data.taxPercent : 0}%)`, formatInvoiceMoney(totals.taxAmount, currency));
   page.drawRectangle({ x: totalsX, y: y - 8, width: totalsWidth, height: 34, color: SOFT });
   y += 6;
   totalRow("TOTAL", formatInvoiceMoney(totals.total, currency), true);
+  if (totals.amountPaid > 0) {
+    totalRow("Paid", `-${formatInvoiceMoney(totals.amountPaid, currency)}`);
+    totalRow("BALANCE DUE", formatInvoiceMoney(totals.balanceDue, currency), true);
+  }
   y -= 10;
 
   // Notes

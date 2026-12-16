@@ -90,6 +90,10 @@ export async function POST(request: Request) {
   }
 
   const admin = createSupabaseAdminClient();
+  if (!admin) {
+    await upstream.body?.cancel().catch(() => undefined);
+    return jsonError("Credit tracking is not configured. Ask the site owner to add the Supabase service role key.", 503);
+  }
   const decoder = new TextDecoder();
   const encoder = new TextEncoder();
   let buffer = "";
@@ -127,22 +131,23 @@ export async function POST(request: Request) {
             }
           }
         }
-      } catch {
+      } catch (error) {
         controller.enqueue(encoder.encode("\n\nThe response stopped early. Try again."));
+        if (process.env.NODE_ENV !== "production") {
+          console.error("AI chat stream ended early:", error instanceof Error ? error.message : String(error));
+        }
       } finally {
         controller.close();
         const tokens = usageTokens || Math.ceil((totalChars + outputChars) / 4);
         const cost = creditsForTokens(tokens);
-        if (admin) {
-          await admin
-            .rpc("consume_ai_credits", {
-              p_user_id: current.user.id,
-              p_amount: cost,
-              p_reason: "ai_assistant",
-              p_tokens: tokens,
-            })
-            .then(() => undefined, () => undefined);
-        }
+        await admin
+          .rpc("consume_ai_credits", {
+            p_user_id: current.user.id,
+            p_amount: cost,
+            p_reason: "ai_assistant",
+            p_tokens: tokens,
+          })
+          .then(() => undefined, () => undefined);
       }
     },
   });

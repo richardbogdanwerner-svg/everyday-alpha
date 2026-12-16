@@ -48,7 +48,11 @@ export function AiUtilityTool({ slug, toolName }: { slug: string; toolName: stri
         setError(data.error ?? `The request failed (HTTP ${response.status}). Try again in a moment.`);
         return;
       }
-      setOutput(data.output ?? "");
+      if (typeof data.output !== "string" || data.output.length === 0) {
+        setError("The AI service returned nothing. Try again in a moment.");
+        return;
+      }
+      setOutput(data.output);
       setUsage(data.usage ?? null);
     } catch {
       setError("Could not reach the AI service. Check your connection and try again.");
@@ -96,6 +100,7 @@ export function AiUtilityTool({ slug, toolName }: { slug: string; toolName: stri
           <Sparkles aria-hidden="true" />
           {busy ? "Working…" : "Run AI tool"}
         </Button>
+        <span className="text-xs text-muted-foreground">Uses plan credits · not available in the apps</span>
         {usage?.credits !== undefined ? (
           <span className="text-xs text-muted-foreground">Used {usage.credits} {usage.credits === 1 ? "credit" : "credits"}{usage.totalTokens ? ` · ${usage.totalTokens} tokens` : ""}</span>
         ) : null}

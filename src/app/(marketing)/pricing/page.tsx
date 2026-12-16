@@ -34,6 +34,7 @@ export default async function PricingPage() {
     { label: "Workflow runs per month", planned: true, render: (l) => limitText(l.workflowRunsPerMonth, "runs") },
     { label: "Cloud storage", planned: true, render: (l) => (l.storageMb >= 1024 ? `${(l.storageMb / 1024).toLocaleString()} GB` : `${l.storageMb} MB`) },
     { label: "Team members", planned: true, render: (l) => limitText(l.teamMembers, "people") },
+    { label: "AI tool runs", render: (l) => (l.unlimitedAiToolRuns ? "Unlimited" : "Counts against credits") },
     { label: "API access", planned: true, render: (l) => (l.apiAccess ? "Included" : "—") },
     { label: "No advertisements", render: (l) => (l.removeAds ? "Included" : "—") },
   ];
@@ -115,9 +116,9 @@ export default async function PricingPage() {
 
       <div className="mx-auto mt-6 max-w-2xl">
         <Alert variant="info" title="Some listed limits are for features in development">
-          Cloud storage, batch processing, workflow runs, team members and API access are not built yet. The table marks
-          them as planned, and some plan bullet lists mention them too. Today every plan includes all browser tools, the
-          local workspace and its monthly AI credits.
+          The server AI routes run on this deployment only when the site owner adds an AI key and a database. The
+          offline desktop and phone apps do not reach that server. Batch processing, workflow runs, team members and API
+          access are not built yet. The table marks them as planned.
         </Alert>
       </div>
 
@@ -166,6 +167,10 @@ export default async function PricingPage() {
           Each AI request uses credits based on the number of tokens processed. A short request uses 1 credit. Long
           inputs or long answers can use more, and the exact cost is always shown after each run. Credits reset each
           billing month. Browser tools never use credits.
+        </p>
+        <p className="mt-2">
+          Browser tools never use credits. AI tools use one credit per request at least. Unlimited plan runs still
+          spend credits, so your balance and the exact cost are always shown before and after a run.
         </p>
         <p className="mt-2">
           Questions about a plan? <Link href="/contact" className="text-primary underline">Contact us</Link> or read the{" "}

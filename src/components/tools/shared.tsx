@@ -175,6 +175,8 @@ export function OutputBox({
       </div>
       {value ? (
         <pre
+          role="region"
+          aria-label={label}
           tabIndex={0}
           className={cn(
             "overflow-auto whitespace-pre-wrap break-words p-4 text-sm leading-relaxed",

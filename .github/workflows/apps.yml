@@ -47,7 +47,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
 
       - name: Install dependencies
@@ -81,7 +81,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
 
       - name: Set up Java
@@ -89,9 +89,6 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
-
-      - name: Set up the Android tools
-        uses: android-actions/setup-android@v3
 
       - name: Install dependencies
         run: npm ci
@@ -104,8 +101,10 @@ jobs:
 
       - name: Accept Android licences and install the SDK platform
         run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager --install "platforms;android-37"
+          SDKMANAGER=$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | tail -1)
+          echo "Using $SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" --install "platforms;android-37.0" "platform-tools"
 
       - name: Build the Android package
         run: |

@@ -26,7 +26,8 @@ export default function ResetPasswordPage() {
           <ResetPasswordForm />
         )}
         <p className="text-center text-sm text-muted-foreground">
-          Link expired? <Link href="/forgot-password" className="font-medium text-primary hover:underline">Request a new one</Link>
+          Open this page from the link in your email. If the link has expired,{" "}
+          <Link href="/forgot-password" className="font-medium text-primary hover:underline">request a new one</Link>.
         </p>
       </CardContent>
     </Card>

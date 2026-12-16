@@ -18,9 +18,9 @@ Download the files from the [Releases page](https://github.com/richardbogdanwern
 
 | Device | File to download | How to start |
 | --- | --- | --- |
-| Windows 10/11 | `everyday-0.1.0-alpha.2-windows-setup.exe` | Run the installer. `everyday-0.1.0-alpha.2-windows-portable.exe` runs without an install. |
-| macOS | `everyday-0.1.0-alpha.2-mac-arm64.dmg` (Apple chip) or `...-mac-x64.dmg` (Intel) | Open the file, then right-click the app and choose **Open**. |
-| Linux | `everyday-0.1.0-alpha.2-linux-x64.AppImage` | Run `chmod +x` on the file, then run it. |
+| Windows 10/11 (64-bit) | `everyday-0.1.0-alpha.2-windows-setup.exe` | Run the file to install the app. Use `everyday-0.1.0-alpha.2-windows-portable.exe` if you do not want to install it. |
+| macOS 11 or newer | `everyday-0.1.0-alpha.2-mac-arm64.dmg` (Apple chip) or `...-mac-x64.dmg` (Intel) | Open the file, drag the app to **Applications**, then right-click the app and choose **Open**. |
+| Linux | `everyday-0.1.0-alpha.2-linux-x86_64.AppImage` | Run `chmod +x` on the file, then run it. |
 | Android 8 or newer | `everyday-0.1.0-alpha.2-android.apk` | Allow **Install unknown apps** for the browser or file manager, then install it. |
 | iPhone / iPad | The Xcode project in `ios/` | Open it in Xcode on a Mac and build it with your Apple account. A ready-made file is not included. |
 
@@ -32,7 +32,9 @@ What each app has:
 
 The installers are not code-signed yet. Windows SmartScreen may ask you to confirm (**More info → Run anyway**), and macOS asks you to right-click and choose **Open** the first time.
 
-GitHub Actions builds all app files with [.github/workflows/apps.yml](.github/workflows/apps.yml). To start a new build, push a version tag such as `v0.1.0-alpha.2`, or run the **Apps** workflow by hand from the Actions tab. The workflow adds the files to the GitHub release for that tag.
+The app files come from `.github/workflows/apps.yml`. It builds the Windows, macOS and Linux packages and the Android package on GitHub, then adds them to the GitHub release for the tag. To start it again, push a version tag such as `v0.1.0-alpha.3`, or run the **Apps** workflow by hand from the Actions tab. To run that workflow with a personal token, the token needs the `workflow` scope.
+
+The Windows, macOS, Linux and Android files in the `v0.1.0-alpha.2` release were built this way. Newer changes are on `main` and will be in the next release. The builds passed, but nobody started these apps on a real Windows PC, Mac or phone yet. The Linux app was unpacked and its local server answered on this build machine; the offline phone pages were opened in a desktop browser. The iPhone app still needs Xcode on a Mac and your Apple account.
 
 ### The browser version still works
 

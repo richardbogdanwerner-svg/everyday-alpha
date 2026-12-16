@@ -1,5 +1,26 @@
 export const AI_TOOL_SLUGS = ["ai-summarizer", "ai-translator", "ai-email-writer", "ai-content-rewriter"] as const;
 
+export const AI_TOOL_INDEX_ENTRIES = AI_TOOL_SLUGS.map((slug) => ({
+  slug,
+  name:
+    slug === "ai-summarizer"
+      ? "AI Text Summarizer"
+      : slug === "ai-translator"
+        ? "AI Translator"
+        : slug === "ai-email-writer"
+          ? "AI Email Writer"
+          : "AI Content Rewriter",
+  maxChars: 12_000,
+  description:
+    slug === "ai-summarizer"
+      ? "Turn long text, articles and reports into a clear summary with key points."
+      : slug === "ai-translator"
+        ? "Translate text into more than a dozen languages and keep the tone you want."
+        : slug === "ai-email-writer"
+          ? "Write a clear email with a subject line, from a short description and a tone you pick."
+          : "Rewrite your text to be clearer, shorter, more professional or simpler.",
+}));
+
 export type AiToolSlug = (typeof AI_TOOL_SLUGS)[number];
 
 export function isAiToolSlug(value: string): value is AiToolSlug {

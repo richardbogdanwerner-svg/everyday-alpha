@@ -57,18 +57,28 @@ function useFileQueue(accept: string, allowed: UploadPolicy, maxFiles: number, m
   const [error, setError] = React.useState<string | null>(null);
   const [version, setVersion] = React.useState(0);
   const inputRef = React.useRef<HTMLInputElement>(null);
+  const pending = React.useRef<QueuedFile[]>([]);
 
   async function addFiles(list: FileList | null) {
     if (!list || list.length === 0) return;
-    const next: QueuedFile[] = [...items];
+    const incoming = Array.from(list);
+    const current = pending.current;
     const problems: string[] = [];
-    let total = next.reduce((sum, item) => sum + item.file.size, 0);
-    for (const file of Array.from(list)) {
-      if (next.length >= maxFiles) {
+    let total = current.reduce((sum, item) => sum + item.file.size, 0);
+    const added: QueuedFile[] = [];
+    for (const file of incoming) {
+      if (current.length + added.length >= maxFiles) {
         problems.push(`Only ${maxFiles} files can be added at once. The extra files were skipped.`);
         break;
       }
-      if (next.some((item) => item.file.name === file.name && item.file.size === file.size && item.file.lastModified === file.lastModified)) {
+      if (
+        current.some(
+          (item) => item.file.name === file.name && item.file.size === file.size && item.file.lastModified === file.lastModified,
+        ) ||
+        added.some(
+          (item) => item.file.name === file.name && item.file.size === file.size && item.file.lastModified === file.lastModified,
+        )
+      ) {
         problems.push(`${file.name} is already in the list.`);
         continue;
       }
@@ -82,10 +92,11 @@ function useFileQueue(accept: string, allowed: UploadPolicy, maxFiles: number, m
         continue;
       }
       total += file.size;
-      next.push({ id: makeId(file, next.length), file });
+      added.push({ id: makeId(file, current.length + added.length), file });
     }
-    setItems(next);
-    setVersion((current) => current + 1);
+    pending.current = [...current, ...added];
+    setItems(pending.current);
+    setVersion((value) => value + 1);
     setError(problems.length > 0 ? problems.join(" ") : null);
   }
 
@@ -96,17 +107,23 @@ function useFileQueue(accept: string, allowed: UploadPolicy, maxFiles: number, m
       const copy = [...current];
       const [item] = copy.splice(index, 1);
       if (item) copy.splice(target, 0, item);
+      pending.current = copy;
       return copy;
     });
     setVersion((current) => current + 1);
   }
 
   function remove(id: string) {
-    setItems((current) => current.filter((item) => item.id !== id));
+    setItems((current) => {
+      const next = current.filter((item) => item.id !== id);
+      pending.current = next;
+      return next;
+    });
     setVersion((current) => current + 1);
   }
 
   function clear() {
+    pending.current = [];
     setItems([]);
     setError(null);
     setVersion((current) => current + 1);
@@ -132,7 +149,8 @@ function useFileQueue(accept: string, allowed: UploadPolicy, maxFiles: number, m
     </div>
   );
 
-  return { items, error, setError, move, remove, clear, input, version, files: items.map((i) => i.file) };
+  const files = items.map((item) => item.file);
+  return { items, error, setError, move, remove, clear, input, version, files };
 }
 
 export function PdfMergerTool() {
@@ -142,14 +160,19 @@ export function PdfMergerTool() {
   const [actionError, setActionError] = React.useState<string | null>(null);
 
   async function merge() {
+    if (queue.files.length < 2) {
+      setActionError("Add at least two PDF files to merge.");
+      return;
+    }
     setBusy(true);
     setActionError(null);
     setDone(null);
     const version = queue.version;
+    const files = queue.files.slice();
     try {
-      const bytes = await mergePdfs(queue.files);
+      const bytes = await mergePdfs(files);
       downloadBytes(bytes, "everyday-merged.pdf");
-      setDone({ text: `Merged ${queue.files.length} PDF files into everyday-merged.pdf (${formatBytes(bytes.byteLength)}).`, version });
+      setDone({ text: `Merged ${files.length} PDF files into everyday-merged.pdf (${formatBytes(bytes.byteLength)}).`, version });
     } catch (error) {
       setActionError((error as Error).message);
     } finally {
@@ -190,14 +213,19 @@ export function ImageToPdfTool() {
   const [actionError, setActionError] = React.useState<string | null>(null);
 
   async function create() {
+    if (queue.files.length === 0) {
+      setActionError("Add at least one image first.");
+      return;
+    }
     setBusy(true);
     setActionError(null);
     setDone(null);
     const version = queue.version;
+    const files = queue.files.slice();
     try {
-      const bytes = await imagesToPdf(queue.files, pageSize);
+      const bytes = await imagesToPdf(files, pageSize);
       downloadBytes(bytes, "everyday-images.pdf");
-      setDone({ text: `Created everyday-images.pdf from ${queue.files.length} ${queue.files.length === 1 ? "image" : "images"} (${formatBytes(bytes.byteLength)}).`, version });
+      setDone({ text: `Created everyday-images.pdf from ${files.length} ${files.length === 1 ? "image" : "images"} (${formatBytes(bytes.byteLength)}).`, version });
     } catch (error) {
       setActionError((error as Error).message);
     } finally {

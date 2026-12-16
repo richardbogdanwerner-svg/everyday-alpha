@@ -118,9 +118,13 @@ export default async function MobileToolPage({ params }: PageProps) {
                     AI tools need the online version
                   </p>
                   <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                    This phone app works fully offline, so AI tools are not included. Open the online version of
-                    EVERYDAY on your computer to use {tool.name}. All {TOOLS.filter((item) => item.engine === "browser").length} browser tools
+                    This app works fully offline, so AI tools are not included. Open the online version of
+                    EVERYDAY in a browser to use {tool.name}. All {TOOLS.filter((item) => item.engine === "browser").length} browser tools
                     work here, offline and free.
+                  </p>
+                  <p className="mt-2 text-xs text-muted-foreground">
+                    The free plan gives every AI tool a few credits a month. Paid plans add more credits and unlimited runs
+                    of these tools. The invoice and loan tools also work offline here.
                   </p>
                 </div>
               ) : (

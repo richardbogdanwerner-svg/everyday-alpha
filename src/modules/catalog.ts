@@ -106,7 +106,7 @@ export const TOOLS: ToolDefinition[] = [
   {
     slug: "pdf-page-organizer",
     name: "PDF Page Organizer",
-    description: "Delete, reorder and rotate pages in a PDF, then save a clean copy. All in your browser.",
+    description: "Delete, reorder, rotate and reverse PDF pages. Tick many pages to rotate or delete them in one click, then save a clean copy.",
     category: "file",
     icon: "files",
     engine: "browser",
@@ -118,7 +118,7 @@ export const TOOLS: ToolDefinition[] = [
       "Move pages up or down, rotate them, or remove the pages you do not need.",
       "Click Save PDF to download the new document.",
     ],
-    docs: "The tool reads the real page count and page sizes from your PDF. The original file is never changed. Password-protected PDFs are rejected with a clear message. Up to 25 MB and 400 pages per file.",
+    docs: "The tool reads the real page count and page sizes from your PDF. Use the bulk bar to reverse the whole file, rotate every page, or tick a set of pages to rotate or delete them together. The original file is never changed. Password-protected PDFs are rejected with a clear message. Up to 25 MB and 400 pages per file.",
     faq: [
       {
         question: "Can I undo a removed page?",
@@ -340,7 +340,7 @@ export const TOOLS: ToolDefinition[] = [
   {
     slug: "text-to-speech",
     name: "Text to Speech",
-    description: "Read text out loud with your device voices. Change the voice, speed and pitch, and pause at any time.",
+    description: "Read long text out loud with your device voices. Follow the sentence progress, skip ahead, and change the voice, speed and pitch.",
     category: "text",
     icon: "volume-2",
     engine: "browser",
@@ -348,11 +348,11 @@ export const TOOLS: ToolDefinition[] = [
     premium: true,
     keywords: ["text to speech", "read aloud", "tts", "voice", "listen"],
     howTo: [
-      "Paste or type the text you want to hear.",
+      "Paste or type the text you want to hear. Long texts are split into sentences automatically.",
       "Pick a voice and adjust the speed and pitch.",
-      "Click Read aloud. Use Pause, Resume and Stop to control playback.",
+      "Click Read aloud. Use Pause, Resume, Next sentence and Stop to control playback.",
     ],
-    docs: "Speech is created by your browser and operating system with the Speech Synthesis API. Your text is not sent to EVERYDAY. The voices you see depend on your device, and some voices need an internet connection.",
+    docs: "Long texts are split into sentence-sized pieces, so a browser that stops after a few hundred characters still reads the whole document. The progress bar shows the current sentence, and Next sentence skips ahead. Speech is created by your browser and operating system with the Speech Synthesis API. Your text is not sent to EVERYDAY. The voices you see depend on your device, and some voices need an internet connection.",
   },
 
   // ── Developer Utilities ────────────────────────────────────
@@ -750,7 +750,7 @@ export const TOOLS: ToolDefinition[] = [
   {
     slug: "signature-maker",
     name: "Signature Maker",
-    description: "Draw your signature with a mouse, finger or pen and download it as a transparent PNG.",
+    description: "Draw or type your signature, pick an ink color and style, and save a transparent PNG trimmed to the ink. Copy it straight into a document too.",
     category: "image",
     icon: "signature",
     engine: "browser",
@@ -758,11 +758,11 @@ export const TOOLS: ToolDefinition[] = [
     premium: true,
     keywords: ["signature", "draw signature", "signature png", "digital signature", "autograph"],
     howTo: [
-      "Draw your signature in the box with a mouse, finger or pen.",
+      "Draw your signature in the box, or switch to Type it and write your name in a script style.",
       "Pick an ink color and pen width. Use Undo or Clear to fix a stroke.",
-      "Click Download PNG to save a transparent image for documents.",
+      "Click Download PNG or Copy image to use the signature on a document.",
     ],
-    docs: "The drawing happens on a canvas on your device. The PNG has a transparent background and a high resolution of 1000 × 360 pixels, so it stays sharp on contracts and forms.",
+    docs: "The drawing happens on a canvas on your device. The export is trimmed to the ink with a small even margin, so it drops into a contract, a form or an email without empty space. The PNG keeps a transparent background and high resolution, so it stays sharp in print.",
   },
 
   // ── Productivity ───────────────────────────────────────────
@@ -831,7 +831,7 @@ export const TOOLS: ToolDefinition[] = [
   {
     slug: "screen-recorder",
     name: "Screen Recorder",
-    description: "Record your screen, a window or a browser tab and download the video. Pause, resume and add your microphone.",
+    description: "Record your screen, a window or a tab with a countdown, a quality preset and your microphone. Pause, resume and download the video.",
     category: "productivity",
     icon: "video",
     engine: "browser",
@@ -843,7 +843,7 @@ export const TOOLS: ToolDefinition[] = [
       "Pause or resume at any time. Turn on the microphone option to add your voice.",
       "Click Stop, play the preview, then download the recording.",
     ],
-    docs: "Recording uses the Screen Capture and MediaRecorder APIs of your browser. The video never leaves your device. Screen recording needs a secure page (https:// or localhost) and a modern desktop browser; most mobile browsers do not support it. The file is saved as WebM, or MP4 when the browser records MP4.",
+    docs: "Recording uses the Screen Capture and MediaRecorder APIs of your browser. Pick a countdown so you can get the screen ready, and pick a quality preset to keep the file small or the motion smooth. The video never leaves your device. Screen recording needs a secure page (https:// or localhost) and a modern desktop browser; most mobile browsers do not support it. The file is saved as WebM, or MP4 when the browser records MP4.",
     faq: [
       {
         question: "Why is there no sound in my recording?",
@@ -951,7 +951,7 @@ export const TOOLS: ToolDefinition[] = [
   {
     slug: "loan-calculator",
     name: "Loan Calculator",
-    description: "Find the monthly payment, total interest and full year-by-year breakdown for any fixed-rate loan.",
+    description: "Find the monthly payment, total interest and full payment plan for any fixed-rate loan. Add an extra payment to see the months and interest you save, then download the schedule as CSV.",
     category: "finance",
     icon: "landmark",
     engine: "browser",
@@ -961,14 +961,14 @@ export const TOOLS: ToolDefinition[] = [
     howTo: [
       "Enter the loan amount, the annual interest rate and the term in years.",
       "Read the monthly payment, total paid and total interest.",
-      "Open the year-by-year breakdown to see how the balance falls.",
+      "Add an extra payment each month to see the interest and months you save, then download the month-by-month schedule as CSV.",
     ],
-    docs: "The monthly payment uses the standard annuity formula with monthly compounding. The last payment is adjusted by a few cents so the balance ends at exactly zero. The result is an estimate and does not include fees, insurance or taxes.",
+    docs: "The monthly payment uses the standard annuity formula with monthly compounding. An extra monthly payment is applied to the principal, which shortens the loan; the tool shows both plans side by side. The last payment is adjusted by a few cents so the balance ends at exactly zero. The result is an estimate and does not include fees, insurance or taxes.",
   },
   {
     slug: "invoice-generator",
     name: "Invoice Generator",
-    description: "Create a clean, professional invoice with line items, tax and totals and download it as a PDF.",
+    description: "Create a clean invoice with line items, tax, a discount and a deposit. See the balance due and download the PDF.",
     category: "finance",
     icon: "receipt-text",
     engine: "browser",
@@ -977,8 +977,8 @@ export const TOOLS: ToolDefinition[] = [
     keywords: ["invoice", "invoice generator", "invoice pdf", "billing", "freelance"],
     howTo: [
       "Add your name or business and the client details.",
-      "Fill in the invoice number, dates and line items. Add tax if it applies.",
-      "Check the live total, then click Download invoice PDF.",
+      "Fill in the invoice number, dates and line items. Add tax or a discount if they apply.",
+      "Add any deposit already paid, check the balance due, then click Download invoice PDF.",
     ],
     docs: "The PDF is built on your device with your browser. Totals are calculated to whole cents, and long descriptions wrap onto extra lines. The invoice uses a three-letter currency code such as USD or EUR so it opens correctly on every device. Many other invoice tools charge for this; it is free here.",
     faq: [

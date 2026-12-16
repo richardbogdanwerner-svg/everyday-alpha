@@ -10,6 +10,8 @@ import { MemoryRateLimiter, getClientIp } from "@/lib/security/rate-limit";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
+export const runtime = "nodejs";
+
 
 const limiter = new MemoryRateLimiter({ limit: 30, windowMs: 60_000 });
 
@@ -57,8 +59,23 @@ export async function POST(request: Request) {
   const limits = getPlanLimits(plan);
   const credits = current.profile?.ai_credits ?? 0;
 
-  if (!withinLimit(0, limits.aiCreditsPerMonth) || credits <= 0) {
+  if (!limits.unlimitedAiToolRuns && (!withinLimit(0, limits.aiCreditsPerMonth) || credits <= 0)) {
     return jsonError("You are out of AI credits. Upgrade your plan or wait for the next reset.", 402);
+  }
+  if (!limits.unlimitedAiToolRuns) {
+    const admin = createSupabaseAdminClient();
+    if (!admin) {
+      return jsonError("Credit tracking is not configured. Ask the site owner to add the Supabase service role key.", 503);
+    }
+    const { data: usedThisMonth, error: usedError } = await admin.rpc("ai_credits_used_this_month", {
+      p_user_id: current.user.id,
+    });
+    if (usedError) {
+      return jsonError("Could not check your AI usage. Try again.", 503);
+    }
+    if (typeof usedThisMonth === "number" && usedThisMonth >= limits.aiCreditsPerMonth) {
+      return jsonError("You used all AI credits this month. Upgrade your plan or wait for the next reset.", 402);
+    }
   }
 
   const prompt = buildAiToolPrompt(parsed.data.tool, parsed.data.input, parsed.data.options);

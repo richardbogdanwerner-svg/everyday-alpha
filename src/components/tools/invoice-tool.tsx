@@ -46,6 +46,8 @@ export function InvoiceTool() {
   const [dueDate, setDueDate] = React.useState("");
   const [currency, setCurrency] = React.useState("USD");
   const [tax, setTax] = React.useState("0");
+  const [discount, setDiscount] = React.useState("0");
+  const [paid, setPaid] = React.useState("0");
   const [notes, setNotes] = React.useState("Thank you for your business. Payment is due by the date shown above.");
   const [items, setItems] = React.useState<InvoiceLine[]>(() => [newLine()]);
   const [busy, setBusy] = React.useState(false);
@@ -60,13 +62,15 @@ export function InvoiceTool() {
   }, []);
 
   const taxPercent = Math.min(100, Math.max(0, toNumber(tax)));
+  const discountPercent = Math.min(100, Math.max(0, toNumber(discount)));
+  const amountPaid = Math.max(0, toNumber(paid));
   const totals = React.useMemo(() => {
     try {
-      return { ok: true as const, value: calculateInvoiceTotals(items, taxPercent) };
+      return { ok: true as const, value: calculateInvoiceTotals(items, taxPercent, { discountPercent, amountPaid }) };
     } catch (err) {
       return { ok: false as const, error: (err as Error).message };
     }
-  }, [items, taxPercent]);
+  }, [items, taxPercent, discountPercent, amountPaid]);
 
   function updateItem(id: string, patch: Partial<InvoiceLine>) {
     setItems((current) => current.map((item) => (item.id === id ? { ...item, ...patch } : item)));
@@ -98,6 +102,8 @@ export function InvoiceTool() {
         currency,
         items,
         taxPercent,
+        discountPercent,
+        amountPaid,
         notes,
       });
       downloadBytes(bytes, `everyday-invoice-${invoiceNumber.replace(/[^a-zA-Z0-9-]/g, "") || "draft"}.pdf`);
@@ -211,9 +217,17 @@ export function InvoiceTool() {
 
       <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_260px]">
         <div className="space-y-3">
-          <Field label="Tax (%)" htmlFor="inv-tax">
-            <Input id="inv-tax" type="number" min={0} max={100} step="0.1" inputMode="decimal" value={tax} onChange={(event) => { setTax(event.target.value); setDone(null); }} className="w-32" />
-          </Field>
+          <div className="grid gap-4 sm:grid-cols-3">
+            <Field label="Tax (%)" htmlFor="inv-tax">
+              <Input id="inv-tax" type="number" min={0} max={100} step="0.1" inputMode="decimal" value={tax} onChange={(event) => { setTax(event.target.value); setDone(null); }} />
+            </Field>
+            <Field label="Discount (%)" htmlFor="inv-discount" hint="Off the subtotal">
+              <Input id="inv-discount" type="number" min={0} max={100} step="0.1" inputMode="decimal" value={discount} onChange={(event) => { setDiscount(event.target.value); setDone(null); }} />
+            </Field>
+            <Field label={`Already paid (${currency})`} htmlFor="inv-paid" hint="Deposit or part payment">
+              <Input id="inv-paid" type="number" min={0} step="0.01" inputMode="decimal" value={paid} onChange={(event) => { setPaid(event.target.value); setDone(null); }} />
+            </Field>
+          </div>
           <Field label="Notes" htmlFor="inv-notes" hint="Shown at the bottom of the invoice. Leave empty to hide it.">
             <Textarea id="inv-notes" className="min-h-20" value={notes} onChange={(event) => { setNotes(event.target.value); setDone(null); }} />
           </Field>
@@ -226,6 +240,12 @@ export function InvoiceTool() {
                 <dt className="text-muted-foreground">Subtotal</dt>
                 <dd className="font-mono text-xs tabular-nums">{formatInvoiceMoney(summary.subtotal, currency)}</dd>
               </div>
+              {summary.discountAmount > 0 ? (
+                <div className="flex items-center justify-between gap-3">
+                  <dt className="text-muted-foreground">Discount ({discountPercent}%)</dt>
+                  <dd className="font-mono text-xs tabular-nums">-{formatInvoiceMoney(summary.discountAmount, currency)}</dd>
+                </div>
+              ) : null}
               <div className="flex items-center justify-between gap-3">
                 <dt className="text-muted-foreground">Tax ({taxPercent}%)</dt>
                 <dd className="font-mono text-xs tabular-nums">{formatInvoiceMoney(summary.taxAmount, currency)}</dd>
@@ -234,6 +254,18 @@ export function InvoiceTool() {
                 <dt className="font-semibold">Total</dt>
                 <dd className="font-mono text-base font-semibold tabular-nums text-primary">{formatInvoiceMoney(summary.total, currency)}</dd>
               </div>
+              {summary.amountPaid > 0 ? (
+                <>
+                  <div className="flex items-center justify-between gap-3">
+                    <dt className="text-muted-foreground">Already paid</dt>
+                    <dd className="font-mono text-xs tabular-nums">-{formatInvoiceMoney(summary.amountPaid, currency)}</dd>
+                  </div>
+                  <div className="flex items-center justify-between gap-3 border-t border-border pt-2">
+                    <dt className="font-semibold">Balance due</dt>
+                    <dd className="font-mono text-sm font-semibold tabular-nums">{formatInvoiceMoney(summary.balanceDue, currency)}</dd>
+                  </div>
+                </>
+              ) : null}
             </dl>
           ) : null}
         </div>

@@ -168,6 +168,9 @@ export function ToolRunner({ slug, toolName }: { slug: string; toolName: string 
   }, [slug]);
 
   const Runner = RUNNERS[slug];
+  if (typeof window === "undefined") {
+    return <div aria-busy="true" aria-label="Loading tool" className="rounded-xl border border-border bg-card p-6">Loading tool…</div>;
+  }
   if (!Runner) {
     return (
       <div className="rounded-xl border border-border bg-card p-6 text-sm text-muted-foreground">
