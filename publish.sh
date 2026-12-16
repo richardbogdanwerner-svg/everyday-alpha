@@ -39,8 +39,8 @@ else
   git remote add origin "$REMOTE"
 fi
 git branch -M main
-if ! git rev-parse -q --verify "refs/tags/v0.1.0-alpha.2" >/dev/null; then
-  git tag -a v0.1.0-alpha.2 -m "Alpha release v0.1.0-alpha.2"
+if ! git rev-parse -q --verify "refs/tags/v0.1.0-alpha.3" >/dev/null; then
+  git tag -a v0.1.0-alpha.3 -m "Alpha release v0.1.0-alpha.3"
 fi
 
 echo
@@ -48,7 +48,7 @@ echo "Step 3 of 3: upload the code."
 echo "Sign in to GitHub when it asks. A browser window may open."
 echo
 git push -u origin main
-git push origin v0.1.0-alpha.2
+git push origin v0.1.0-alpha.3
 
 echo
 echo "Done. The code is at $REMOTE"

@@ -14,7 +14,7 @@ export function AppFooter() {
           <ShieldCheck aria-hidden="true" className="size-3.5 text-success" />
           Browser tools work offline. Files stay on your device.
         </p>
-        <p>Alpha app · v0.1.0-alpha.2</p>
+        <p>Alpha app · v0.1.0-alpha.3</p>
       </div>
     </footer>
   );

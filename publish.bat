@@ -46,8 +46,8 @@ if not exist ".git" (
 )
 git remote add origin "%REMOTE%" 2>nul || git remote set-url origin "%REMOTE%"
 git branch -M main
-git rev-parse -q --verify "refs/tags/v0.1.0-alpha.2" >nul 2>nul
-if errorlevel 1 git tag -a v0.1.0-alpha.2 -m "Alpha release v0.1.0-alpha.2"
+git rev-parse -q --verify "refs/tags/v0.1.0-alpha.3" >nul 2>nul
+if errorlevel 1 git tag -a v0.1.0-alpha.3 -m "Alpha release v0.1.0-alpha.3"
 
 echo.
 echo Step 3 of 3: upload the code.
@@ -64,7 +64,7 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-git push origin v0.1.0-alpha.2
+git push origin v0.1.0-alpha.3
 
 echo.
 echo Done. The code is at %REMOTE%
