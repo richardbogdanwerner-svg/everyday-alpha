@@ -1,0 +1,160 @@
+name: Apps
+
+# Builds the real desktop installers and the Android app.
+# Run it by hand (Actions -> Apps -> Run workflow) or push a version tag like v0.1.0-alpha.2.
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apps-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  desktop:
+    name: Desktop (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows
+            os: windows-latest
+            command: npm run desktop:build && npx electron-builder --win --publish never
+            files: dist-app/*.exe
+          - name: macOS
+            os: macos-latest
+            command: npm run desktop:build && npx electron-builder --mac --publish never
+            files: dist-app/*.dmg
+          - name: Linux
+            os: ubuntu-latest
+            command: npm run desktop:build && npx electron-builder --linux --publish never
+            files: dist-app/*.AppImage
+
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      NEXT_TELEMETRY_DISABLED: "1"
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Download the Electron runtime
+        run: node node_modules/electron/install.js
+
+      - name: Build the desktop app
+        run: ${{ matrix.command }}
+
+      - name: Upload installers
+        uses: actions/upload-artifact@v4
+        with:
+          name: desktop-${{ matrix.name }}
+          path: ${{ matrix.files }}
+          if-no-files-found: error
+
+  android:
+    name: Android app
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up the Android tools
+        uses: android-actions/setup-android@v3
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build the static phone web bundle
+        run: npm run mobile:web
+
+      - name: Copy the web bundle into the Android project
+        run: npx cap sync android
+
+      - name: Accept Android licences and install the SDK platform
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager --install "platforms;android-37"
+
+      - name: Build the Android package
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: Name the package
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          cp android/app/build/outputs/apk/debug/app-debug.apk "everyday-${VERSION}-android.apk"
+          echo "APK_NAME=everyday-${VERSION}-android.apk" >> "$GITHUB_ENV"
+
+      - name: Upload the Android package
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-apk
+          path: ${{ env.APK_NAME }}
+          if-no-files-found: error
+
+  release:
+    name: Add apps to the GitHub release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [desktop, android]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all app files
+        uses: actions/download-artifact@v4
+        with:
+          path: release-files
+          merge-multiple: true
+
+      - name: Publish the release
+        uses: softprops/action-gh-release@v2
+        with:
+          prerelease: true
+          generate_release_notes: false
+          body: |
+            EVERYDAY ${{ github.ref_name }} — now as a real app on PC and mobile.
+
+            **PC**
+            - `everyday-*-windows-setup.exe` — Windows installer (or `windows-portable` for no install).
+            - `everyday-*-mac-*.dmg` — macOS disk image. Unsigned, so open it with right click -> Open the first time.
+            - `everyday-*-linux-*.AppImage` — Linux app. Run `chmod +x` on the file, then run it.
+
+            **Mobile**
+            - `everyday-*-android.apk` — Android package. Allow install from this source, then install it. The app works offline.
+
+            **iPhone** — the Xcode project is in `ios/`. Build it on a Mac with Xcode. A signed iPhone build needs your Apple account.
+
+            Browser tools work offline in every app. AI tools need the online version or your own API key.
+          files: release-files/*

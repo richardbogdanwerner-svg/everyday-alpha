@@ -1,7 +1,7 @@
 node_modules
 .next
 out
-build
+/build
 coverage
 next-env.d.ts
 *.tsbuildinfo
@@ -19,3 +19,19 @@ cache
 everyday-alpha.zip
 *.bundle
 app-update.zip
+
+# desktop app build output
+dist-app
+electron-app/runtime
+
+# native mobile app build output
+android/.gradle
+android/local.properties
+android/app/build
+android/.idea
+android/.kotlin
+ios/App/Pods
+ios/App/App/public
+ios/DerivedData
+*.keystore
+*.jks
