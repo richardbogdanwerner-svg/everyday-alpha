@@ -18,9 +18,9 @@ Download the files from the [Releases page](https://github.com/richardbogdanwern
 
 | Device | File to download | How to start |
 | --- | --- | --- |
-| Windows 10/11 | `everyday-0.1.0-alpha.2-windows-setup.exe` | Run the installer. `everyday-0.1.0-alpha.2-windows-portable.exe` runs without an install. |
-| macOS | `everyday-0.1.0-alpha.2-mac-arm64.dmg` (Apple chip) or `...-mac-x64.dmg` (Intel) | Open the file, then right-click the app and choose **Open**. |
-| Linux | `everyday-0.1.0-alpha.2-linux-x64.AppImage` | Run `chmod +x` on the file, then run it. |
+| Windows 10/11 (64-bit) | `everyday-0.1.0-alpha.2-windows-portable.exe` | Run the file. No install needed. A setup installer (`everyday-0.1.0-alpha.2-windows-setup.exe`) comes from the Apps workflow. |
+| macOS | `everyday-0.1.0-alpha.2-mac-arm64.dmg` (Apple chip) or `...-mac-x64.dmg` (Intel) | Made by the Apps workflow on GitHub (it needs a Mac runner). Open the file, right-click the app and choose **Open**. |
+| Linux | `everyday-0.1.0-alpha.2-linux-x86_64.AppImage` | Run `chmod +x` on the file, then run it. |
 | Android 8 or newer | `everyday-0.1.0-alpha.2-android.apk` | Allow **Install unknown apps** for the browser or file manager, then install it. |
 | iPhone / iPad | The Xcode project in `ios/` | Open it in Xcode on a Mac and build it with your Apple account. A ready-made file is not included. |
 
@@ -32,7 +32,7 @@ What each app has:
 
 The installers are not code-signed yet. Windows SmartScreen may ask you to confirm (**More info → Run anyway**), and macOS asks you to right-click and choose **Open** the first time.
 
-GitHub Actions builds all app files with [.github/workflows/apps.yml](.github/workflows/apps.yml). To start a new build, push a version tag such as `v0.1.0-alpha.2`, or run the **Apps** workflow by hand from the Actions tab. The workflow adds the files to the GitHub release for that tag.
+The app files are built from the repository. The offline phone pages were checked in a desktop browser, the Android package was built with JDK 21 and the Android SDK, and the desktop packages were built with electron-builder. The Windows setup installer and the macOS disk image are built by GitHub Actions with `.github/workflows/apps.yml`. To start that build, push a version tag such as `v0.1.0-alpha.2`, or run the **Apps** workflow by hand from the Actions tab. The workflow adds the files to the GitHub release for that tag. The workflow file needs a GitHub token with the `workflow` scope.
 
 ### The browser version still works
 
