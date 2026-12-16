@@ -2,7 +2,7 @@
 
 **Everything. Simplified.** A unified digital workspace with everyday tools, a personal workspace, an AI assistant and subscription infrastructure.
 
-**Status: alpha (`v0.1.0-alpha.2`).** The tools work, but the app is not production-ready. Expect breaking changes and unfinished areas. Read [Honest status](#honest-status) before you use it.
+**Status: alpha (`v0.1.0-alpha.3`).** The tools work, but the app is not production-ready. Expect breaking changes and unfinished areas. Read [Honest status](#honest-status) before you use it.
 
 ![Status: alpha](https://img.shields.io/badge/status-alpha-orange)
 
@@ -34,7 +34,7 @@ The installers are not code-signed yet. Windows SmartScreen may ask you to confi
 
 The app files come from `.github/workflows/apps.yml`. It builds the Windows, macOS and Linux packages and the Android package on GitHub, then adds them to the GitHub release for the tag. To start it again, push a version tag such as `v0.1.0-alpha.3`, or run the **Apps** workflow by hand from the Actions tab. To run that workflow with a personal token, the token needs the `workflow` scope.
 
-The Windows, macOS, Linux and Android files in the `v0.1.0-alpha.2` release were built this way. Newer changes are on `main` and will be in the next release. The builds passed, but nobody started these apps on a real Windows PC, Mac or phone yet. The Linux app was unpacked and its local server answered on this build machine; the offline phone pages were opened in a desktop browser. The iPhone app still needs Xcode on a Mac and your Apple account.
+The Windows, macOS, Linux and Android files in the `v0.1.0-alpha.3` release were built this way. Newer changes are on `main` and will be in the next release. The builds passed, but nobody started these apps on a real Windows PC, Mac or phone yet. The Linux app was unpacked and its local server answered on this build machine; the offline phone pages were opened in a desktop browser. The iPhone app still needs Xcode on a Mac and your Apple account.
 
 ### The browser version still works
 
@@ -163,7 +163,7 @@ The package is written to `android/app/build/outputs/apk/debug/app-debug.apk`. O
 2. Create the empty repository `everyday-alpha` at https://github.com/new. Set owner `richardbogdanwerner-svg`, visibility Public, and add no README.
 3. Double-click `publish.bat` in the project folder. Sign in to GitHub when the browser asks.
 
-The script makes the local repository, adds the remote, pushes `main` and the `v0.1.0-alpha.2` tag, and explains any error in plain words. To publish to a different repository, drag the folder onto a terminal and run `publish.bat https://github.com/you/your-repo.git`. On Linux or macOS, run `./publish.sh` the same way.
+The script makes the local repository, adds the remote, pushes `main` and the `v0.1.0-alpha.3` tag, and explains any error in plain words. To publish to a different repository, drag the folder onto a terminal and run `publish.bat https://github.com/you/your-repo.git`. On Linux or macOS, run `./publish.sh` the same way.
 
 ### Replace the files in a repo that already exists
 
