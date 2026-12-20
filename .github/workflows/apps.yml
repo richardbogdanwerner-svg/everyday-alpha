@@ -2,7 +2,7 @@ name: Apps
 
 # Builds the real desktop installers and the Android app.
 # Run it by hand (Actions -> Apps -> Run workflow) or push a version tag like v0.1.0-alpha.3.
-# The workflow keeps its old version number: v0.1.0-alpha.2 for the desktop and Android builds.
+# The installer file names use the version in electron-app/package.json. Keep it the same as package.json.
 on:
   workflow_dispatch:
   push:

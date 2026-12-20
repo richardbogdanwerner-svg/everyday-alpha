@@ -18,10 +18,10 @@ Download the files from the [Releases page](https://github.com/richardbogdanwern
 
 | Device | File to download | How to start |
 | --- | --- | --- |
-| Windows 10/11 (64-bit) | `everyday-0.1.0-alpha.2-windows-setup.exe` | Run the file to install the app. Use `everyday-0.1.0-alpha.2-windows-portable.exe` if you do not want to install it. |
-| macOS 11 or newer | `everyday-0.1.0-alpha.2-mac-arm64.dmg` (Apple chip) or `...-mac-x64.dmg` (Intel) | Open the file, drag the app to **Applications**, then right-click the app and choose **Open**. |
+| Windows 10/11 (64-bit) | `everyday-0.1.0-alpha.3-windows-setup.exe` | Run the file to install the app. Use `everyday-0.1.0-alpha.3-windows-portable.exe` if you do not want to install it. |
+| macOS 11 or newer | `everyday-0.1.0-alpha.3-mac-arm64.dmg` (Apple chip) or `...-mac-x64.dmg` (Intel) | Open the file, drag the app to **Applications**, then right-click the app and choose **Open**. |
 | Linux | `everyday-0.1.0-alpha.2-linux-x86_64.AppImage` | Run `chmod +x` on the file, then run it. |
-| Android 8 or newer | `everyday-0.1.0-alpha.2-android.apk` | Allow **Install unknown apps** for the browser or file manager, then install it. |
+| Android 8 or newer | `everyday-0.1.0-alpha.3-android.apk` | Allow **Install unknown apps** for the browser or file manager, then install it. |
 | iPhone / iPad | The Xcode project in `ios/` | Open it in Xcode on a Mac and build it with your Apple account. A ready-made file is not included. |
 
 What each app has:
